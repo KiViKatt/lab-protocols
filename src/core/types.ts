@@ -104,6 +104,8 @@ export type Screen =
       armed?: boolean;
       /** A swipe past an unconfirmed stop point was just refused. */
       blocked?: boolean;
+      /** Finishing the run was just refused because one of its timers is still counting. */
+      busy?: boolean;
     }
   | { kind: 'sections'; protocolId: string; page: number }
   | { kind: 'steps'; protocolId: string; page: number; section?: number }

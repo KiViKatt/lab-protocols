@@ -133,6 +133,7 @@ function stepStatus(state: AppState, protocol: Protocol, run: Run, now: number):
   const open = openBlanks(state, protocol, step);
   const openNote = open ? ` · ${open} blank${open === 1 ? '' : 's'} open` : '';
 
+  if (screen.kind === 'step' && screen.busy) return { content: '▲ A timer is still running · cannot finish yet', color: pulse(now) };
   if (blocked) return { content: '▲ Confirm this STOP before moving on', color: pulse(now) };
   if (armed) return { content: '▲ STOP · tap again to confirm', color: pulse(now) };
 
@@ -197,6 +198,7 @@ function stepPage(state: AppState, protocol: Protocol, run: Run, pageIndex: numb
   const note = banner(state, now, { protocolId: protocol.id, stepIndex: index });
   const next = protocol.steps[index + 1];
   const below = note?.content ?? (next ? `Next: ${next.text}` : 'Last step · tap to finish');
+  // (While another timer of this run is counting, its banner takes this line and a tap will not finish.)
 
   return {
     boxes: [

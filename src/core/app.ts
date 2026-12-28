@@ -519,6 +519,8 @@ function tapStep(state: AppState, protocol: Protocol, run: Run, screen: StepScre
       return { ...withRun(state, startTimer(run, step, index, timer.round + 1, now)), screen: here };
     }
     if (timer.status === 'running') {
+      // A stop point is not waved through by looking ahead either.
+      if (step.hold && run.done[index] === undefined) return { ...state, screen: { ...here, blocked: true } };
       // Timer keeps counting in the background; just look ahead.
       return isLast ? state : goToStep(state, run, index + 1);
     }
@@ -533,6 +535,11 @@ function tapStep(state: AppState, protocol: Protocol, run: Run, screen: StepScre
   if (step.hold && run.done[index] === undefined && !screen.armed) {
     return { ...state, screen: { ...here, armed: true } };
   }
+
+  // Finishing ends the run and with it every timer, so it waits until none is still counting.
+  // Otherwise one stray touch on the last step would silently cancel, say, a 60 min incubation.
+  const counting = Object.values(run.timers).some((t) => t.status === 'running' || t.status === 'roundDone');
+  if (isLast && counting) return { ...state, screen: { ...here, busy: true } };
 
   const info = doneInfo(state, protocol, run, index, now);
   const checked = log({ ...run, done: { ...run.done, [index]: now } }, now, index, 'step-done', info);

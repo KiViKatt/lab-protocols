@@ -66,7 +66,12 @@ async function main(): Promise<void> {
       void display?.exitPrompt();
       return;
     }
-    store.set(reduceGesture(state, gesture, Date.now()));
+    // Bring timers up to this moment first: with the phone locked the half-second tick may not
+    // have run, and a tap must act on a timer that has really ended, not on a stale "running".
+    const at = Date.now();
+    const caughtUp = tick(state, at);
+    if (caughtUp.finished.length) alertUser();
+    store.set(reduceGesture(caughtUp.state, gesture, at));
   };
 
   const preview = new Preview(onGesture);

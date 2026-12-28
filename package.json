@@ -1,7 +1,7 @@
 {
   "name": "lab-protocols",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Step-by-step lab protocols on Even Realities G2 glasses",
   "scripts": {
@@ -11,7 +11,7 @@
     "test": "vitest run",
     "sim": "node node_modules/@evenrealities/evenhub-simulator/bin/index.js http://localhost:5173",
     "qr": "evenhub qr --port 5173",
-    "pack": "npm run build && evenhub pack app.json dist -o lab-protocols.ehpk"
+    "pack": "npm run build && evenhub pack app.json dist --sdk-ver 0.0.16 -o lab-protocols.ehpk"
   },
   "dependencies": {
     "@evenrealities/even_hub_sdk": "^0.0.16",

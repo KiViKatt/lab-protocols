@@ -345,3 +345,27 @@ describe('glasses call queue', () => {
     await expect(next).resolves.toBe('ok');
   });
 });
+
+describe('finishing a run', () => {
+  it('refuses to finish while one of its timers is still counting', () => {
+    let s = start('# T\n1. Incubate for 60 min.\n2. Flood the wells.');
+    s = play(s, ['tap', 'tap']); // start the timer, look ahead to the last step
+    expect(activeRun(s, 'p')!.stepIndex).toBe(1);
+    s = play(s, ['tap'], T0 + 4000); // a stray touch
+    expect(activeRun(s, 'p')).toBeDefined();
+    expect(s.screen.kind).toBe('step');
+    expect(textOf(s, 'status', T0 + 4000)).toBe('▲ A timer is still running · cannot finish yet');
+    // The timer still alerts, and after it the run can be finished.
+    const result = tick(s, T0 + 3_600_000);
+    expect(result.finished).toHaveLength(1);
+    s = play(result.state, ['tap'], T0 + 3_600_500);
+    expect(s.screen.kind).toBe('finished');
+  });
+
+  it('does not let a tap carry the user past a stop point whose timer is running', () => {
+    let s = start('# T\n1. STOP: verify the lot, then digest for 30 min\n2. Wash\n3. End');
+    s = play(s, ['tap', 'tap']); // confirm the stop: its timer starts instead of the step being checked off
+    s = play(s, ['tap', 'tap']);
+    expect(activeRun(s, 'p')!.stepIndex).toBe(0);
+  });
+});
