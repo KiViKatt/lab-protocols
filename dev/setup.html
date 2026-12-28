@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Setup view · dev harness</title>
+    <style>
+      /* Harness-only chrome; the view's own styles live in src/phone/views/setup.css. */
+      .dev-bar { max-width: 720px; margin: 0 auto; padding: 8px 20px 32px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px dashed var(--line); }
+      .dev-bar .btn { min-height: 44px; font-size: 13px; padding: 0 12px; }
+      .dev-bar .btn[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+      .dev-bar .meta { flex-basis: 100%; overflow-wrap: anywhere; }
+      .dev-bar [hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <h1>Lab Protocols</h1>
+      <div class="status" role="status"><span class="dot"></span>Dev harness</div>
+    </header>
+    <main>
+      <div id="app"></div>
+    </main>
+    <div class="dev-bar" aria-label="Harness controls">
+      <p class="meta" id="dev-info"></p>
+      <p class="meta">
+        Motion sensor: <a href="?">none (as in a browser)</a> · <a href="?imu=sim">simulated glasses</a> ·
+        <a href="?imu=dead">silent</a> · <a href="?imu=refuse">refuses</a> · <a href="?imu=sim&amp;calibrated&amp;step">calibrated, on a step</a>
+      </p>
+      <span id="dev-poses" hidden>
+        <button class="btn" type="button" data-dev-pose="neutral">Straight</button>
+        <button class="btn" type="button" data-dev-pose="right">Tilt right</button>
+        <button class="btn" type="button" data-dev-pose="left">Tilt left</button>
+        <button class="btn" type="button" data-dev-pose="up">Look up</button>
+        <button class="btn" type="button" data-dev-pose="down">Look down</button>
+      </span>
+      <button class="btn" type="button" data-dev="hide">Leave tab (hide)</button>
+      <button class="btn" type="button" data-dev="reset">Reset state</button>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module">
+      import '/src/phone/style.css';
+      import { applyAct, initialState, normalize, setSettings } from '/src/core/app.ts';
+      import { builtinProtocols } from '/src/data/builtins.ts';
+      import { HeadGestureDetector, validateCalibration } from '/src/glasses/headGestures.ts';
+      import { createStore } from '/src/store.ts';
+      import { createSetupView, SimulatedHead, SIM_INTERVAL_MS, SIM_POSES } from '/src/phone/views/setup.ts';
+
+      // ?imu=sim     a motion sensor that works, fed by the view's own SimulatedHead (pose buttons below)
+      // ?imu=dead    a motion sensor that accepts the subscription and never sends anything
+      // ?imu=refuse  a motion sensor the glasses refuse to start
+      // (none)       no motion sensor, as in a browser or the simulator
+      // ?calibrated  start with a stored calibration; ?step  put the glasses on a protocol step
+      const params = new URLSearchParams(location.search);
+      const mode = params.get('imu') ?? 'none';
+      const now = () => Date.now();
+
+      const fresh = () => {
+        let s = normalize(initialState(builtinProtocols(now())));
+        if (params.has('calibrated')) {
+          s = setSettings(s, {
+            headCalibration: { neutral: SIM_POSES.neutral, right: SIM_POSES.right, up: SIM_POSES.up, createdAt: now() - 26 * 3600_000 },
+            handsFree: true,
+          });
+        }
+        if (params.has('step')) {
+          s = applyAct(s, { t: 'open', id: s.protocols[0].id }, now());
+          s = applyAct(s, { t: 'start' }, now());
+        }
+        return s;
+      };
+      const store = createStore(fresh());
+
+      const toastEl = document.getElementById('toast');
+      const toasts = [];
+      let toastTimer;
+
+      // The harness's stand-in for the glasses' motion sensor (src/main.ts createImu).
+      const head = new SimulatedHead();
+      const listeners = new Set();
+      let streamTimer;
+      let subscribes = 0;
+      let sent = 0;
+      const imu = {
+        available: mode !== 'none',
+        async subscribe(onSample) {
+          subscribes += 1;
+          listeners.add(onSample);
+          await new Promise((resolve) => setTimeout(resolve, 120));
+          if (mode === 'refuse') return false;
+          if (mode === 'sim' && !streamTimer && listeners.size) {
+            streamTimer = setInterval(() => {
+              const sample = head.sample(now());
+              sent += 1;
+              listeners.forEach((listener) => listener(sample));
+            }, SIM_INTERVAL_MS);
+          }
+          return true;
+        },
+        unsubscribe(onSample) {
+          listeners.delete(onSample);
+          if (!listeners.size) {
+            clearInterval(streamTimer);
+            streamTimer = undefined;
+          }
+        },
+      };
+
+      // The harness's stand-in for the hands-free control in src/main.ts: with hands-free on, a
+      // usable calibration and a step open, the glasses listen to the same stream and act on
+      // gestures. Here an act is only counted, so a test can tell whether the glasses would have moved.
+      const glassesActs = [];
+      let glassesDetector;
+      let glassesKey = '';
+      const onGlassesSample = (sample) => {
+        const gesture = glassesDetector?.push(sample);
+        if (gesture && store.get().screen.kind === 'step') glassesActs.push(gesture);
+      };
+      const syncGlasses = (s) => {
+        const { handsFree, headCalibration, headSensitivity } = s.settings;
+        const wanted = handsFree && !!headCalibration && validateCalibration(headCalibration).ok && s.screen.kind === 'step' && mode !== 'none';
+        const key = wanted ? `${headCalibration.createdAt}:${headSensitivity}` : '';
+        if (key === glassesKey) return;
+        glassesKey = key;
+        if (!wanted) {
+          glassesDetector = undefined;
+          imu.unsubscribe(onGlassesSample);
+          return;
+        }
+        glassesDetector = new HeadGestureDetector(headCalibration, { sensitivity: headSensitivity });
+        void imu.subscribe(onGlassesSample);
+      };
+      store.subscribe(syncGlasses);
+      syncGlasses(store.get());
+
+      const ctx = {
+        store,
+        toast(message) {
+          toasts.push(message);
+          toastEl.textContent = message;
+          toastEl.classList.add('is-on');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 3500);
+        },
+        now,
+        glassesConnected: () => !params.has('noglasses'),
+        // The real page gets these two from its shell (src/phone/ui.ts); this bench page is never "closed on the glasses".
+        glassesState: () => (!params.has('noglasses') ? 'connected' : 'none'),
+        showOnGlasses() {},
+        imu,
+      };
+
+      const view = createSetupView(ctx, { version: params.get('version') ?? '0.3.0-dev' });
+      document.getElementById('app').append(view.element);
+      let updates = 0;
+      const info = () => {
+        const s = store.get();
+        const { handsFree, headCalibration, headSensitivity } = s.settings;
+        document.getElementById('dev-info').textContent =
+          `imu: ${mode} · view listeners ${listeners.size - (listeners.has(onGlassesSample) ? 1 : 0)} · stored: handsFree ${handsFree}, sensitivity ${headSensitivity}, ` +
+          `calibration ${headCalibration ? 'yes' : 'no'} · glasses screen: ${s.screen.kind}${s.runs[s.protocols[0].id] ? ` (step ${s.runs[s.protocols[0].id].stepIndex + 1})` : ''} · ` +
+          `glasses ${glassesDetector ? 'listening' : 'not listening'} to head gestures, acted ${glassesActs.length} time(s)`;
+      };
+      const update = () => {
+        updates += 1;
+        view.update(store.get());
+        info();
+      };
+      store.subscribe(update);
+      // As in the app: views are refreshed after every store change and about once a second.
+      setInterval(update, 1000);
+
+      const poses = document.getElementById('dev-poses');
+      poses.hidden = mode !== 'sim';
+      const markPose = () => poses.querySelectorAll('[data-dev-pose]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.devPose === head.pose)));
+      markPose();
+      document.querySelector('.dev-bar').addEventListener('click', (event) => {
+        const pose = event.target.closest('[data-dev-pose]')?.dataset.devPose;
+        if (pose) {
+          head.hold(pose, now());
+          markPose();
+        }
+        const what = event.target.closest('[data-dev]')?.dataset.dev;
+        if (what === 'hide') {
+          view.hide();
+          info();
+        }
+        if (what === 'reset') store.set(fresh());
+      });
+
+      window.__setup = {
+        store, view, toasts, head, imu, glassesActs,
+        glassesListening: () => !!glassesDetector,
+        hold: (pose) => { head.hold(pose, now()); markPose(); },
+        listeners: () => listeners.size,
+        viewListeners: () => listeners.size - (listeners.has(onGlassesSample) ? 1 : 0),
+        subscribes: () => subscribes,
+        sent: () => sent,
+        updates: () => updates,
+        state: () => store.get(),
+      };
+      update();
+    </script>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { NEW_PROTOCOL_TEMPLATE, parseProtocol } from '../src/core/parse';
+import { NEW_PROTOCOL_TEMPLATE, parseProtocol, protocolFromSource } from '../src/core/parse';
 import { STARTER_PROTOCOLS } from '../src/data/starter';
-import { splitProtocols } from '../src/phone/ui';
+import { exportText, splitProtocols } from '../src/phone/split';
 
 describe('parseProtocol', () => {
   it('reads title, materials, sections, steps, notes and warnings', () => {
@@ -53,7 +53,7 @@ Materials:
 
   it('handles empty input', () => {
     const p = parseProtocol('   \n');
-    expect(p).toEqual({ title: 'Untitled protocol', materials: [], steps: [] });
+    expect(p).toEqual({ title: 'Untitled protocol', materials: [], ingredients: [], steps: [] });
   });
 
   it('parses the built-in template and starter protocols sensibly', () => {
@@ -82,5 +82,12 @@ describe('splitProtocols', () => {
   });
   it('returns nothing for blank text', () => {
     expect(splitProtocols('\n  \n')).toEqual([]);
+  });
+  it('exports text that splits back into the same protocols, even ones saved without a title line', () => {
+    const cards = protocolFromSource('15.2  DIGEST\nIncubate for 30 min.\n', 0, { id: 'a' });
+    const titled = protocolFromSource('# Second\n1. Step\n', 0, { id: 'b' });
+    const parts = splitProtocols(exportText([titled, cards, titled]));
+    expect(parts.map((part) => parseProtocol(part).title)).toEqual(['Second', 'Untitled protocol', 'Second']);
+    expect(parts.map((part) => parseProtocol(part).steps.length)).toEqual([1, 1, 1]);
   });
 });

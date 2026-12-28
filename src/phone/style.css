@@ -5,7 +5,8 @@
  */
 :root {
   --text: #232323;
-  --text-dim: #7b7b7b;
+  /* The Even token is #7b7b7b; darkened so small text passes WCAG AA on the grey cards too. */
+  --text-dim: #636363;
   --bg: #ffffff;
   --surface: #eeeeee;
   --input-bg: rgba(35, 35, 35, 0.08);
@@ -21,7 +22,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --text: #ffffff;
-    --text-dim: #8a8a8a;
+    --text-dim: #9c9c9c;
     --bg: #111111;
     --surface: #1a1a1a;
     --input-bg: rgba(255, 255, 255, 0.08);
@@ -105,7 +106,8 @@ main {
 }
 .glass-item.is-cursor { border-color: #f4f4f4; }
 
-.pad { display: grid; grid-template-columns: 1fr 1.4fr 1fr 1.9fr; gap: 8px; margin-top: 12px; }
+.pad-drawer summary { min-height: 44px; display: flex; align-items: center; color: var(--text-dim); font-size: 13px; cursor: pointer; }
+.pad { display: grid; grid-template-columns: 1fr 1.4fr 1fr 1.9fr; gap: 8px; margin-top: 4px; }
 .pad-btn {
   min-height: 48px;
   border-radius: var(--radius);
@@ -120,10 +122,17 @@ main {
 .pad-btn:active { background: var(--input-bg); }
 .pad-main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .pad-main:active { background: var(--accent); filter: brightness(0.94); }
+/* On the narrowest phones four buttons in a row leave the arrows under 44 px: Double-tap gets a row of its own. */
+@media (max-width: 359px) {
+  .pad { grid-template-columns: 1fr 1fr 1fr; }
+  .pad-btn[data-gesture="double"] { grid-column: 1 / -1; }
+}
 .hint { margin-top: 12px; color: var(--text-dim); font-size: 13px; letter-spacing: 0; }
 
 /* ----- shared ----- */
-.stack { display: grid; gap: 12px; }
+.stack { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.stack > *, .card > *, .parsed-block > * { min-width: 0; }
+h1, h2, h3, h4, p, li, dd, dt, td, pre { overflow-wrap: anywhere; }
 .row { display: flex; align-items: center; gap: 8px; }
 .row.between { justify-content: space-between; }
 .row.end { justify-content: flex-end; }
@@ -145,7 +154,11 @@ main {
 .btn.danger { color: var(--danger); }
 .btn:active { filter: brightness(0.94); }
 .btn:disabled { opacity: 0.45; }
-.link { background: none; border: 0; color: var(--text); font: inherit; text-decoration: underline; padding: 0 0 0 4px; }
+.btn.small { min-height: 44px; padding: 0 12px; font-size: 14px; }
+/* A label that is a whole sentence ("Delete with the run in progress and 2 run records?") breaks instead of leaving the screen. */
+.btn.wrap { white-space: normal; text-align: left; padding-top: 8px; padding-bottom: 8px; }
+.link { background: none; border: 0; color: var(--text); font: inherit; text-decoration: underline; padding: 0 8px; min-height: 44px; }
+.notice { background: var(--input-bg); border-left: 3px solid var(--warn); border-radius: 4px; padding: 12px; font-size: 14px; }
 
 button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible {
   outline: 2px solid var(--text);
@@ -187,18 +200,23 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus
   min-height: 300px;
   resize: vertical;
   padding: 12px;
-  font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* 16 px: anything smaller makes iOS zoom the page when the field is focused. */
+  font: 16px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   letter-spacing: 0;
   tab-size: 2;
 }
-.field { min-height: 44px; padding: 0 12px; flex: 1; min-width: 0; }
+.field { min-height: 44px; padding: 0 12px; flex: 1; min-width: 0; font-size: 16px; }
+.field::placeholder, .editor::placeholder { color: var(--text-dim); opacity: 1; }
+select.field { flex: 1 1 100%; }
 .field.fill { flex: none; width: 96px; min-height: 40px; margin: 0 4px; text-align: center; border-color: var(--line); }
 .fill-line { line-height: 48px; }
 .note-form { align-items: stretch; }
 
 .help { background: var(--surface); border-radius: var(--radius); padding: 12px 16px; }
-.help summary { cursor: pointer; color: var(--text-dim); font-weight: 500; }
-.help pre { margin: 12px 0 0; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0; white-space: pre-wrap; color: var(--text); }
+.help summary { cursor: pointer; color: var(--text-dim); font-weight: 500; min-height: 44px; display: flex; align-items: center; }
+.help-list { margin: 8px 0 12px; display: grid; gap: 4px; }
+.help-list dt { font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0; margin-top: 8px; }
+.help-list dd { margin: 0; color: var(--text-dim); font-size: 14px; }
 
 .parsed-block { background: var(--surface); border-radius: var(--radius); padding: 16px; display: grid; gap: 8px; }
 .steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
@@ -222,9 +240,14 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus
 
 .toast {
   position: fixed;
-  left: 50%;
+  /* Centred with auto margins: with left 50% the pill could only be half the screen wide and wrapped early. */
+  left: 20px;
+  right: 20px;
+  width: fit-content;
+  max-width: calc(100vw - 40px);
+  margin: 0 auto;
   bottom: calc(24px + env(safe-area-inset-bottom));
-  transform: translate(-50%, 16px);
+  transform: translateY(16px);
   background: var(--text);
   color: var(--bg);
   padding: 12px 16px;
@@ -237,8 +260,43 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus
   transition: opacity 0.2s, transform 0.2s;
   max-width: calc(100vw - 40px);
 }
-.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.toast.is-on { opacity: 1; transform: translateY(0); }
 
 @media (prefers-reduced-motion: reduce) {
   .toast { transition: none; }
 }
+
+/* ----- tabs ----- */
+/*
+ * Two rows of three. The six labels do not fit one row on a phone, and a row that scrolls
+ * sideways hid Tools and Setup with nothing to show that there was more.
+ */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: -8px -20px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tab.is-on { color: var(--text); border-bottom-color: var(--text); }
+
+/* ----- recipes ----- */
+.scale-row label { display: inline-flex; align-items: center; gap: 8px; }
+.scale-field { flex: none; width: 88px; text-align: center; }
+.ingredients { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ingredients td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ingredients .amount { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ingredients .num { width: 28px; color: var(--text-dim); font-variant-numeric: tabular-nums; text-align: right; padding-right: 8px; }

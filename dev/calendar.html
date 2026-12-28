@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Calendar view · dev harness</title>
+    <style>
+      /* Harness-only chrome; the view's own styles live in src/phone/views/calendar.css. */
+      .dev-bar { max-width: 720px; margin: 0 auto; padding: 8px 20px 32px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px dashed var(--line); }
+      .dev-bar .btn { min-height: 44px; font-size: 13px; padding: 0 12px; }
+      .dev-bar .meta { flex-basis: 100%; }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <h1>Lab Protocols</h1>
+      <div class="status" role="status"><span class="dot"></span>Dev harness</div>
+    </header>
+    <main>
+      <div id="app"></div>
+    </main>
+    <div class="dev-bar" aria-label="Harness controls">
+      <p class="meta" id="dev-info"></p>
+      <button class="btn" type="button" data-dev="demo">Seed demo</button>
+      <button class="btn" type="button" data-dev="day">+1 day</button>
+      <button class="btn" type="button" data-dev="leave">Leave tab and return</button>
+      <button class="btn" type="button" data-dev="reset">Reset</button>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module">
+      import { addEvents, initialState, localDate, normalize, saveProtocol } from '/src/core/app.ts';
+      import { protocolFromSource } from '/src/core/parse.ts';
+      import { NEURON_CULTURE_PLAN, addDays, applyTemplate, planProtocol } from '/src/core/schedule.ts';
+      import { builtinProtocols } from '/src/data/builtins.ts';
+      import { createStore } from '/src/store.ts';
+      import { createCalendarView } from '/src/phone/views/calendar.ts';
+      // After the view, as in src/main.ts: the page's style sheet then comes last and wins every
+      // tie in specificity, which is what the view's own styles have to hold up against.
+      import '/src/phone/style.css';
+
+      // ?at=<ms> pins the starting clock, ?freeze stops it (screenshots that do not depend on
+      // when they were taken), ?demo seeds entries, ?glasses pretends glasses are connected,
+      // ?noclip makes clipboard writes fail and ?noblob makes Blob URLs fail, as a WebView may.
+      // ?noanchor switches scroll anchoring off, which WebKit (so the iPhone's WebView) does not have.
+      const params = new URLSearchParams(location.search);
+      if (params.has('noanchor')) {
+        document.head.append(Object.assign(document.createElement('style'), { textContent: 'html, body, * { overflow-anchor: none !important; }' }));
+      }
+      const base = params.has('at') ? Number(params.get('at')) : Date.now();
+      const loadedAt = Date.now();
+      const frozen = params.has('freeze');
+      let offset = 0;
+      const now = () => (frozen ? base : base + (Date.now() - loadedAt)) + offset;
+
+      if (params.has('noclip')) {
+        try {
+          Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('blocked')) } });
+        } catch { /* some browsers do not let the page replace it */ }
+        document.execCommand = () => false;
+      }
+      if (params.has('noblob')) {
+        URL.createObjectURL = () => { throw new Error('blocked'); };
+      }
+
+      const fresh = () => normalize(initialState(builtinProtocols(now())));
+      const store = createStore(fresh());
+
+      const toastEl = document.getElementById('toast');
+      const toasts = [];
+      let toastTimer;
+      const ctx = {
+        store,
+        toast(message) {
+          toasts.push(message);
+          toastEl.textContent = message;
+          toastEl.classList.add('is-on');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 3500);
+        },
+        now,
+        glassesConnected: () => params.has('glasses'),
+        // The real page gets these two from its shell (src/phone/ui.ts); this bench page is never "closed on the glasses".
+        glassesState: () => (params.has('glasses') ? 'connected' : 'none'),
+        showOnGlasses() {},
+        // The calendar does not use the motion sensor; this is the "no sensor" service of a plain browser.
+        imu: { available: false, subscribe: async () => false, unsubscribe() {} },
+      };
+
+      const app = document.getElementById('app');
+      const view = createCalendarView(ctx);
+      app.append(view.element);
+      let updates = 0;
+      const update = () => {
+        updates++;
+        view.update(store.get());
+        const s = store.get();
+        document.getElementById('dev-info').textContent =
+          `Harness clock ${new Date(now()).toLocaleString()} · ${s.events.length} entries · glasses screen: ${s.screen.kind}${'protocolId' in s.screen ? ` (${s.screen.protocolId})` : ''}`;
+      };
+      store.subscribe(update);
+      // Same rhythm as the app's shell: views are refreshed about once a second.
+      setInterval(update, 1000);
+
+      const IF_STAIN = `# Demo IF stain
+## Day 1
+1. Wash 3 × 5 min in PBS.
+2. Block for 1 h at RT.
+3. Primary antibody overnight at 4 C.
+## Day 2
+4. Wash 3 × 10 min in PBS.
+5. Secondary antibody for 2 h at RT.
+## Day 3
+6. Mount and coverslip.
+`;
+
+      /** Entries of every kind around the harness's today, made with the app's own actions. */
+      function seedDemo() {
+        const t = now();
+        const today = localDate(t);
+        let s = store.get();
+        s = saveProtocol(s, protocolFromSource(IF_STAIN, t, { id: 'demo-if' }));
+        const builtin = (key) => s.protocols.find((p) => p.builtin === key)?.id;
+        let n = 0;
+        const id = () => `demo-${n++}`;
+        s = addEvents(s, [
+          { id: id(), date: addDays(today, -6), title: 'Order B27 supplement', done: true },
+          { id: id(), date: addDays(today, -2), title: 'Genotype litter 14', note: 'Tail biopsies are in the -20 C, box 3' },
+          { id: id(), date: addDays(today, -1), time: '16:00', title: 'Thaw trypsin aliquots', done: true },
+          { id: id(), date: today, time: '09:30', title: 'Perfuse mice 3 and 4', protocolId: s.protocols.find((p) => /perfusion/i.test(p.title))?.id, note: 'Fixative is in the fume hood.\nBring ice.' },
+          { id: id(), date: today, title: 'Check incubator CO2 and water tray' },
+          { id: id(), date: today, time: '14:00', title: 'Lab meeting', done: true },
+          { id: id(), date: addDays(today, 1), time: '08:00', title: 'Slice recordings with the new internal solution and the long name that has to wrap over more than one line', protocolId: s.protocols.find((p) => /slice/i.test(p.title))?.id },
+          { id: id(), date: 'not-a-date', title: 'Entry with a damaged date' },
+        ]);
+        s = addEvents(s, applyTemplate(NEURON_CULTURE_PLAN, addDays(today, 3), builtin, () => `demo-n-${n++}`));
+        s = addEvents(s, planProtocol(s.protocols.find((p) => p.id === 'demo-if'), addDays(today, 1), () => `demo-p-${n++}`));
+        store.set(s);
+      }
+
+      document.querySelector('.dev-bar').addEventListener('click', (event) => {
+        const what = event.target.closest('[data-dev]')?.dataset.dev;
+        if (what === 'demo') seedDemo();
+        if (what === 'day') { offset += 86_400_000; update(); }
+        if (what === 'leave') api.leaveAndReturn();
+        if (what === 'reset') store.set(fresh());
+      });
+
+      const api = {
+        store, view, toasts, now, seedDemo, ctx,
+        updates: () => updates,
+        update,
+        advance(ms) { offset += ms; update(); },
+        reset: () => store.set(fresh()),
+        state: () => store.get(),
+        /** What the shell does on a tab change: the element leaves the page, hide() runs, then it comes back. */
+        leaveAndReturn() {
+          view.element.remove();
+          view.hide?.();
+          app.append(view.element);
+          update();
+        },
+      };
+      window.__calendar = api;
+      if (params.has('demo')) seedDemo();
+      update();
+    </script>
+  </body>
+</html>

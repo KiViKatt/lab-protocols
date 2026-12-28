@@ -5,7 +5,8 @@ export type GlassesInput =
   | { kind: 'gesture'; gesture: Gesture }
   | { kind: 'foreground' }
   | { kind: 'background' }
-  | { kind: 'closed' };
+  /** 'exit': the wearer left the app. 'lost': the link dropped; the app may come back. */
+  | { kind: 'closed'; reason: 'exit' | 'lost' };
 
 /**
  * Translates a raw Even Hub event into app input.
@@ -48,8 +49,9 @@ export function interpret(event: EvenHubEvent, pageHasList: boolean): GlassesInp
     case OsEventTypeList.FOREGROUND_EXIT_EVENT:
       return { kind: 'background' };
     case OsEventTypeList.ABNORMAL_EXIT_EVENT:
+      return { kind: 'closed', reason: 'lost' };
     case OsEventTypeList.SYSTEM_EXIT_EVENT:
-      return { kind: 'closed' };
+      return { kind: 'closed', reason: 'exit' };
     default:
       return undefined;
   }
@@ -61,9 +63,11 @@ export function makeDebouncer(windowMs = 120): (gesture: Gesture, now: number) =
   let lastAt = -Infinity;
   return (gesture, now) => {
     const key = JSON.stringify(gesture);
-    const repeat = key === lastKey && now - lastAt < windowMs;
+    // A dropped repeat must not restart the window: otherwise a steady stream of the same
+    // gesture, each less than a window after the last, would be swallowed without end.
+    if (key === lastKey && now - lastAt < windowMs) return false;
     lastKey = key;
     lastAt = now;
-    return !repeat;
+    return true;
   };
 }

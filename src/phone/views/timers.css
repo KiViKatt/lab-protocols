@@ -1,0 +1,128 @@
+/*
+ * Timers tab. Uses the page's tokens only (no colours of its own), so it follows the
+ * Even app's light and dark schemes and whatever the page does to --text-dim.
+ *
+ * Every rule is scoped under .timers, so it wins over the shared classes (.btn, .chip, .sub …)
+ * whichever stylesheet happens to be loaded last (the page loads style.css after the views).
+ */
+.stack.timers { gap: 16px; }
+.timers [hidden] { display: none !important; }
+
+.timers .timers-summary { text-align: right; }
+.timers .timers-sub { margin-top: 0; }
+/* The list heading takes the focus when a stopped or cleared timer's button is gone. */
+.timers .timers-sub:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 2px; }
+
+/* ----- new timer ----- */
+/* minmax(0, …): a text input's built-in width must not push the form wider than a 320 px screen. */
+.timers .timers-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.timers .timers-form > * { min-width: 0; }
+.timers .timers-label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text);
+}
+.timers .timers-input { display: block; width: 100%; }
+
+.timers .timers-presets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.timers .timers-preset {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px 0;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.timers .timers-preset-num { font-size: 18px; font-weight: 600; }
+.timers .timers-preset-unit { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; }
+
+.timers .timers-custom { align-items: stretch; }
+.timers .timers-start { flex: none; min-width: 88px; }
+.timers .timers-duration[aria-invalid="true"] { border-color: var(--danger); }
+/* Room for two lines, so the list below does not jump between the hint, a preview and an error. */
+.timers .timers-hint { min-height: 40px; margin-top: 4px; }
+.timers .timers-hint.is-ok { color: var(--text); }
+.timers .timers-hint.is-error { color: var(--danger); font-weight: 500; }
+.timers .timers-hint.is-error::before { content: "▲ "; }
+
+/* ----- list ----- */
+/* Tall enough for the "Clear finished" button, so the list does not jump when it appears. */
+.timers .timers-list-head { min-height: 44px; margin-top: 8px; }
+
+.timers .timers-card { border: 2px solid transparent; gap: 8px; min-width: 0; }
+/* A finished timer: outlined card, inverted badge with words, and a "+" count-up. Not colour alone. */
+.timers .timers-card[data-phase="finished"] { border-color: var(--text); }
+.timers .timers-card[data-tone="over"] { border-color: var(--warn); }
+
+.timers .timers-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.timers .timers-name {
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.timers .timers-badge { flex: none; margin-top: 1px; color: var(--text); font-weight: 500; }
+.timers .timers-card[data-phase="finished"] .timers-badge { background: var(--text); border-color: var(--text); color: var(--bg); }
+.timers .timers-where { overflow-wrap: anywhere; }
+/* Narrow phones: the status goes above the name, so the name gets the whole width. */
+@media (max-width: 379px) {
+  .timers .timers-card-head { flex-direction: column-reverse; align-items: flex-start; gap: 4px; }
+  .timers .timers-badge { margin-top: 0; }
+}
+
+.timers .timers-clock { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 0; }
+.timers .timers-clock-num {
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  /* Every digit as wide as the next, so the countdown does not jitter. */
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+}
+.timers .timers-caption { min-width: 0; font-size: 15px; letter-spacing: 0; color: var(--text); overflow-wrap: anywhere; }
+
+.timers .timers-bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.timers .timers-bar-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--text);
+  transform: scaleX(var(--timers-progress, 0));
+  transform-origin: left center;
+  transition: transform 1s linear;
+}
+
+.timers .timers-actions { margin-top: 4px; }
+.timers .timers-action.is-armed { border-color: var(--danger); background: var(--danger); color: var(--bg); }
+
+.timers .timers-empty { display: grid; gap: 8px; padding: 8px 0 16px; }
+.timers .timers-empty-title { color: var(--text); font-weight: 500; }
+
+/* Text for screen readers only. */
+.timers .timers-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timers .timers-bar-fill { transition: none; }
+}

@@ -1,0 +1,227 @@
+/*
+ * Setup tab: head-gesture calibration, hands-free settings, live test, About.
+ * Uses the page's tokens only (no colours of its own), so it follows the Even app's light
+ * and dark schemes and whatever the page does to --text-dim. Brand yellow marks the current
+ * calibration step and the switch when it is on; every state is also said in words.
+ */
+.setup { gap: 16px; }
+.setup [hidden] { display: none !important; }
+
+.setup-head { display: grid; gap: 4px; }
+.setup-card { gap: 12px; }
+.setup-card-head { align-items: flex-start; }
+.setup-card-head > .btn { flex: none; }
+.setup-sub { margin-top: 4px; }
+.setup-block { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.setup-actions .btn { flex: 1 1 auto; }
+.setup h3[tabindex="-1"]:focus { outline: none; }
+.setup h3[tabindex="-1"]:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 4px; }
+
+/* ----- messages: a mark as well as a colour ----- */
+.setup-notice { border-left: 4px solid var(--warn); }
+.setup-problem, .setup-caution { font-size: 15px; font-weight: 500; letter-spacing: 0; }
+.setup-problem { color: var(--danger); }
+.setup-caution { color: var(--warn); }
+.setup-problem::before, .setup-caution::before { content: "▲ "; }
+
+/* ----- calibration wizard ----- */
+.setup-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.setup-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 4px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
+}
+.setup-step-num {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.setup-step.is-done { color: var(--text); }
+.setup-step.is-done .setup-step-num { background: var(--text); border-color: var(--text); color: var(--bg); }
+.setup-step.is-current { border-color: var(--text); color: var(--text); font-weight: 500; }
+.setup-step.is-current .setup-step-num { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+.setup-instruction { font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+.setup-detail { font-size: 15px; }
+.setup-status { font-weight: 500; min-height: 23px; }
+
+.setup-steady { display: flex; align-items: center; gap: 12px; }
+.setup-pill {
+  flex: none;
+  min-width: 96px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--text-dim);
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.setup-steady[data-level="ready"] .setup-pill { border-color: var(--text); color: var(--text); }
+.setup-steady[data-level="moving"] .setup-pill,
+.setup-steady[data-level="close"] .setup-pill { border-color: var(--warn); color: var(--warn); }
+.setup-steady[data-level="steady"] .setup-pill { background: var(--text); border-color: var(--text); color: var(--bg); }
+.setup-bar { flex: 1; min-width: 0; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.setup-bar-fill { width: 0; height: 100%; border-radius: 4px; background: var(--text); transition: width 0.1s linear; }
+.setup-readout { font-variant-numeric: tabular-nums; }
+
+/* ----- simulated head (developer aid) ----- */
+.setup-sim { display: grid; gap: 8px; padding: 12px; border: 1px dashed var(--text-dim); border-radius: var(--radius); }
+.setup-sim .setup-sub { margin-top: 0; }
+.setup-sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.setup-sim-btn { min-width: 0; padding: 0 8px; background: var(--bg); }
+.setup-sim-btn[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+/* ----- hands-free switch ----- */
+.setup-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+}
+.setup-switch-label { flex: 1; min-width: 0; }
+.setup-switch-state { flex: none; min-width: 24px; font-size: 13px; letter-spacing: 0; text-align: right; }
+.setup-switch-track {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 32px;
+  border: 2px solid var(--text);
+  border-radius: 16px;
+  transition: background 0.15s;
+}
+.setup-switch-knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 0.15s;
+}
+.setup-switch[aria-checked="true"] .setup-switch-track { background: var(--accent); border-color: var(--accent); }
+.setup-switch[aria-checked="true"] .setup-switch-knob { background: var(--on-accent); transform: translateX(20px); }
+
+/* ----- sensitivity ----- */
+.setup-sens { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.setup-sens-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 52px;
+  padding: 4px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.15;
+}
+.setup-sens-num { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.setup-sens-word { font-size: 11px; font-weight: 500; letter-spacing: 0; }
+.setup-sens-btn[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+.setup-remove.is-armed { border-color: var(--danger); background: var(--danger); color: var(--bg); }
+
+/* ----- test: two-axis meter ----- */
+.setup-meter {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+}
+/* Off: no dot and fainter thresholds; the labels stay readable. */
+.setup-meter.is-off .setup-meter-line { opacity: 0.3; }
+.setup-meter-down { position: absolute; left: 0; right: 0; bottom: 0; background: var(--input-bg); border-top: 1px solid var(--line); }
+.setup-meter-axis { position: absolute; background: var(--line); }
+.setup-meter-axis.is-h { left: 0; right: 0; top: 50%; height: 1px; }
+.setup-meter-axis.is-v { top: 0; left: 50%; width: 1px; }
+.setup-meter-line { position: absolute; border: 0 dashed var(--text); opacity: 0.7; }
+.setup-meter-line.is-v { top: 0; width: 0; border-left-width: 2px; margin-left: -1px; }
+.setup-meter-line.is-h { left: 0; right: 0; height: 0; border-top-width: 2px; margin-top: -1px; }
+.setup-meter-label {
+  position: absolute;
+  padding: 0 4px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.setup-meter-label.is-top { top: 4px; left: 50%; transform: translateX(-50%); background: var(--bg); }
+.setup-meter-label.is-bottom { bottom: 4px; left: 50%; transform: translateX(-50%); }
+.setup-meter-label.is-left { left: 4px; top: 50%; margin-top: 2px; }
+.setup-meter-label.is-right { right: 4px; top: 50%; margin-top: 2px; }
+.setup-meter-dot {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  background: var(--text);
+  transition: left 0.1s linear, top 0.1s linear;
+}
+/* Past a threshold: a ring as well as the yellow fill. */
+.setup-meter-dot.is-hold { background: var(--accent); border-color: var(--on-accent); box-shadow: 0 0 0 3px var(--text); }
+
+.setup-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.setup-log li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding: 8px 12px; border-radius: 8px; background: var(--bg); font-size: 15px; }
+.setup-log li:first-child { font-weight: 500; }
+.setup-log-time { flex: none; color: var(--text-dim); font-size: 13px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+
+/* ----- what to expect, about ----- */
+.setup-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; }
+.setup-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.setup-table caption {
+  padding: 4px 0;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.setup-table th, .setup-table td { padding: 8px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.setup-table th { width: 36%; padding-right: 12px; font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  .setup-bar-fill, .setup-switch-track, .setup-switch-knob, .setup-meter-dot { transition: none; }
+}

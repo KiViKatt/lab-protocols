@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Tools view · dev harness</title>
+    <style>
+      /* Harness-only chrome; the view's own styles live in src/phone/views/calc.css. */
+      .dev-bar { max-width: 720px; margin: 0 auto; padding: 16px 20px 96px; display: grid; gap: 8px; border-top: 1px dashed var(--line); }
+      .dev-bar .btn { min-height: 44px; font-size: 13px; padding: 0 12px; }
+      .dev-note { margin: 0; white-space: pre-wrap; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <h1>Lab Protocols</h1>
+      <div class="status" role="status"><span class="dot"></span>Dev harness</div>
+    </header>
+    <main>
+      <nav class="tabs" aria-label="Sections (harness stand-in)">
+        <button class="tab" type="button">Protocols</button>
+        <button class="tab" type="button">Recipes</button>
+        <button class="tab" type="button">Timers</button>
+        <button class="tab" type="button">Calendar</button>
+        <button class="tab is-on" type="button">Tools</button>
+        <button class="tab" type="button">Setup</button>
+      </nav>
+      <div id="app"></div>
+    </main>
+    <div class="dev-bar" aria-label="Harness controls">
+      <p class="meta" id="dev-info"></p>
+      <pre class="dev-note" id="dev-note"></pre>
+      <section class="panel" aria-label="Glasses">
+        <div id="glasses"></div>
+      </section>
+      <div class="row wrap">
+        <button class="btn" type="button" data-dev="remount">Remount view</button>
+        <button class="btn" type="button" data-dev="reset">Reset store</button>
+      </div>
+      <p class="meta">?noclip blocks the clipboard · ?slowclip never answers it · ?fakeclip records copies · ?glasses pretends glasses are connected</p>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module">
+      import '/src/phone/style.css';
+      import { initialState, normalize, reduceGesture } from '/src/core/app.ts';
+      import { builtinProtocols } from '/src/data/builtins.ts';
+      import { buildPage } from '/src/glasses/layout.ts';
+      import { Preview } from '/src/phone/preview.ts';
+      import { createStore } from '/src/store.ts';
+      import { createCalcView } from '/src/phone/views/calc.ts';
+
+      const params = new URLSearchParams(location.search);
+      const now = () => Date.now();
+      const fresh = () => normalize(initialState(builtinProtocols(now())));
+      const store = createStore(fresh());
+
+      // A WebView that allows neither the async clipboard nor execCommand('copy').
+      const copied = [];
+      if (params.has('noclip')) {
+        try { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined }); } catch { /* read-only here */ }
+        document.execCommand = () => false;
+      } else if (params.has('slowclip')) {
+        // A WebView that takes the request and never answers it; execCommand is refused too.
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => new Promise(() => {}) } });
+        document.execCommand = () => false;
+      } else if (params.has('fakeclip')) {
+        // Headless browsers refuse clipboard writes without a permission; record what would be copied.
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text) => { copied.push(text); } } });
+      }
+
+      const toastEl = document.getElementById('toast');
+      const toasts = [];
+      let toastTimer;
+      const ctx = {
+        store,
+        toast(message) {
+          toasts.push(message);
+          toastEl.textContent = message;
+          toastEl.classList.add('is-on');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 3500);
+        },
+        now,
+        glassesConnected: () => params.has('glasses'),
+        // The real page gets these two from its shell (src/phone/ui.ts); this bench page is never "closed on the glasses".
+        glassesState: () => (params.has('glasses') ? 'connected' : 'none'),
+        showOnGlasses() {},
+        imu: { available: false, subscribe: async () => false, unsubscribe() {} },
+      };
+
+      // The same mirror the real page has, so "Show on glasses" can be looked at and closed with a tap.
+      const preview = new Preview((gesture) => store.set(reduceGesture(store.get(), gesture, now())));
+      document.getElementById('glasses').append(preview.element);
+
+      const app = document.getElementById('app');
+      let view = createCalcView(ctx);
+      app.append(view.element);
+      let updates = 0;
+      const update = () => {
+        updates++;
+        const state = store.get();
+        view.update(state);
+        preview.show(buildPage(state, now()));
+        const screen = state.screen;
+        document.getElementById('dev-info').textContent = `glasses screen: ${screen.kind}${screen.kind === 'note' ? ` · "${screen.title}"` : ''}`;
+        document.getElementById('dev-note').textContent = screen.kind === 'note' ? screen.lines.join('\n') : '';
+      };
+      store.subscribe(update);
+      // Same rhythm as src/main.ts: every view is refreshed about once a second.
+      setInterval(update, 1000);
+
+      function remount() {
+        view.hide?.();
+        view = createCalcView(ctx);
+        app.replaceChildren(view.element);
+        update();
+      }
+
+      document.querySelector('.dev-bar').addEventListener('click', (event) => {
+        const what = event.target.closest('[data-dev]')?.dataset.dev;
+        if (what === 'remount') remount();
+        if (what === 'reset') store.set(fresh());
+      });
+
+      window.__calc = {
+        store, toasts, copied, remount,
+        view: () => view,
+        updates: () => updates,
+        update,
+        state: () => store.get(),
+        reset: () => store.set(fresh()),
+      };
+      update();
+    </script>
+  </body>
+</html>

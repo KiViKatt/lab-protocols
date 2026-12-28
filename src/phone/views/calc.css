@@ -1,0 +1,117 @@
+/*
+ * Tools tab: the bench calculators. Uses the page's tokens only (no colours of its own), so
+ * it follows the Even app's light and dark schemes and whatever the page does to --text-dim.
+ */
+.calc { gap: 16px; }
+.calc [hidden] { display: none !important; }
+
+/* ----- picker ----- */
+.calc-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.calc-pick { flex: 1 1 auto; padding: 0 12px; }
+/* The open calculator is inverted, not yellow: yellow is kept for the one action that reaches the glasses. */
+.calc-pick[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+.calc-description { margin-top: -4px; }
+
+/* ----- form ----- */
+.calc-form { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.calc-fields { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.calc-field { display: grid; gap: 4px; grid-template-columns: minmax(0, 1fr); min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.calc-label {
+  display: block;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text);
+}
+.calc-optional { font-weight: 400; color: var(--text-dim); }
+
+.calc-row { display: flex; align-items: stretch; gap: 8px; min-width: 0; }
+.calc-input { flex: 1 1 0; width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
+.calc-input[aria-invalid="true"] { border-color: var(--danger); }
+
+/* The unit: a picker where there is a choice, plain text where there is none. */
+.calc-select-wrap { position: relative; flex: 0 0 116px; display: flex; min-width: 0; }
+.calc-select-wrap.calc-select-wide { flex: 1 1 auto; }
+.calc-select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -7px;
+  border-right: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.calc select.calc-select {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 0 32px 0 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  text-overflow: ellipsis;
+}
+.calc select:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.calc-unit { flex: 0 0 116px; display: flex; align-items: center; padding: 0 12px; color: var(--text); }
+.calc-sign { flex: none; min-width: 48px; padding: 0 8px; font-variant-numeric: tabular-nums; }
+
+.calc-hint, .calc-note { margin-top: 0; }
+.calc-note { color: var(--warn); font-weight: 500; }
+
+/* Hemocytometer squares: five small boxes side by side, numbered. */
+.calc-series legend { margin-bottom: 4px; }
+.calc-cells { display: grid; grid-template-columns: repeat(var(--calc-cells, 5), minmax(0, 1fr)); gap: 8px; }
+.calc-cell { display: grid; gap: 2px; min-width: 0; }
+.calc-cell-number { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: var(--text-dim); text-align: center; }
+.calc-cell .calc-input { padding: 0 4px; text-align: center; }
+
+/* ----- result ----- */
+.calc-result { background: var(--surface); border-radius: var(--radius); padding: 16px; min-height: 76px; display: grid; align-content: center; }
+.calc-message { font-size: 16px; color: var(--text); }
+.calc-lines { margin: 0; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.calc-line { display: grid; gap: 0; min-width: 0; }
+.calc-line dt { font-size: 13px; letter-spacing: 0; color: var(--text-dim); }
+.calc-line dd {
+  margin: 0;
+  font-size: clamp(19px, 5.6vw, 22px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+/* The answer is the first line. */
+.calc-line:first-child dd { font-size: clamp(22px, 6.9vw, 30px); line-height: 1.15; letter-spacing: -0.02em; }
+/* A warning about the result: marked with a sign and a word, not by colour alone. */
+.calc-line[data-warning] dt { color: var(--warn); font-weight: 600; }
+.calc-line[data-warning] dt::before { content: "▲ "; }
+/* The working behind it supports the answer and is set smaller. */
+.calc-line[data-support] dd { font-size: 16px; line-height: 1.45; font-weight: 400; }
+
+/* ----- actions ----- */
+.calc-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.calc-action { min-width: 0; padding: 0 8px; }
+.calc-action.primary { grid-column: 1 / -1; min-height: 48px; }
+.calc-status { margin-top: -8px; }
+
+/* ----- copy fallback: the text, selected, for a press-and-hold copy ----- */
+.calc-copy { display: grid; gap: 4px; grid-template-columns: minmax(0, 1fr); }
+.calc-copy-text {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  resize: none;
+  font: 16px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.calc-offscreen { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; }

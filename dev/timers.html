@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Timers view · dev harness</title>
+    <style>
+      /* Harness-only chrome; the view's own styles live in src/phone/views/timers.css. */
+      .dev-bar { max-width: 720px; margin: 0 auto; padding: 8px 20px 32px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px dashed var(--line); }
+      .dev-bar .btn { min-height: 44px; font-size: 13px; padding: 0 12px; }
+      .dev-bar .meta { flex-basis: 100%; }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <h1>Lab Protocols</h1>
+      <div class="status" role="status"><span class="dot"></span>Dev harness</div>
+    </header>
+    <main>
+      <div id="app"></div>
+    </main>
+    <div class="dev-bar" aria-label="Harness controls">
+      <p class="meta" id="dev-info"></p>
+      <button class="btn" type="button" data-dev="demo">Seed demo</button>
+      <button class="btn" type="button" data-dev="10s">+10 s</button>
+      <button class="btn" type="button" data-dev="1m">+1 min</button>
+      <button class="btn" type="button" data-dev="10m">+10 min</button>
+      <button class="btn" type="button" data-dev="reset">Reset</button>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module">
+      import { addQuickTimer, applyAct, initialState, normalize, reduceGesture, saveProtocol, tick } from '/src/core/app.ts';
+      import { protocolFromSource } from '/src/core/parse.ts';
+      import { builtinProtocols } from '/src/data/builtins.ts';
+      import { createStore } from '/src/store.ts';
+
+      const params = new URLSearchParams(location.search);
+      // The real page (src/main.ts) loads the views' styles first and style.css after them.
+      // ?cssfirst turns the order round, to check that the view does not depend on it.
+      if (params.has('cssfirst')) await import('/src/phone/style.css');
+      const { createTimersView } = await import('/src/phone/views/timers.ts');
+      if (!params.has('cssfirst')) await import('/src/phone/style.css');
+      // ?at=<ms> pins the clock (for screenshots that do not depend on when they were taken).
+      const base = params.has('at') ? Number(params.get('at')) : Date.now();
+      const loadedAt = Date.now();
+      const frozen = params.has('freeze');
+      let offset = 0;
+      const now = () => (frozen ? base : base + (Date.now() - loadedAt)) + offset;
+
+      const fresh = () => normalize(initialState(builtinProtocols(now())));
+      const store = createStore(fresh());
+
+      const toastEl = document.getElementById('toast');
+      const toasts = [];
+      let toastTimer;
+      const ctx = {
+        store,
+        toast(message) {
+          toasts.push(message);
+          toastEl.textContent = message;
+          toastEl.classList.add('is-on');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 3500);
+        },
+        now,
+        glassesConnected: () => params.has('glasses'),
+        // The real page gets these two from its shell (src/phone/ui.ts); this bench page is never "closed on the glasses".
+        glassesState: () => (params.has('glasses') ? 'connected' : 'none'),
+        showOnGlasses() {},
+        imu: { available: false, subscribe: async () => false, unsubscribe() {} },
+      };
+
+      const view = createTimersView(ctx);
+      document.getElementById('app').append(view.element);
+      let updates = 0;
+      const update = () => {
+        updates++;
+        view.update(store.get());
+        const s = store.get().screen;
+        document.getElementById('dev-info').textContent =
+          `Harness clock ${new Date(now()).toLocaleTimeString()} · glasses screen: ${s.kind}${'protocolId' in s ? ` (${s.protocolId})` : ''}`;
+      };
+      store.subscribe(update);
+
+      // Same loop as src/main.ts: the app's tick marks timers done; views are refreshed about once a second.
+      const step = () => {
+        const result = tick(store.get(), now());
+        if (result.finished.length) store.set(result.state);
+      };
+      setInterval(step, 500);
+      setInterval(update, 1000);
+
+      const DEMO = `# Harness demo
+## Day 1
+1. Wash 3 × 5 min in PBS on the shaker.
+2. Let the tissue settle for 2-3 min.
+3. Permeabilize and block in blocking buffer for 1 h at RT with gentle agitation on the orbital shaker.
+4. Incubate 30 s.
+`;
+      const SETTLE = `# Dissociation
+1. Triturate, then let the debris settle for 2-3 min.
+`;
+      const MIN = 60_000;
+
+      /** Timers in every state, made with the app's own actions at times in the past. */
+      function seedDemo() {
+        const t = now();
+        let s = store.get();
+        s = saveProtocol(s, protocolFromSource(DEMO, t, { id: 'demo' }));
+        s = saveProtocol(s, protocolFromSource(SETTLE, t, { id: 'settle' }));
+        // Demo: 1 h block running (started 10 min ago), range timer at its minimum, a round finished.
+        s = applyAct(s, { t: 'open', id: 'demo' }, t - 10 * MIN);
+        s = applyAct(s, { t: 'start' }, t - 10 * MIN);
+        s = applyAct(s, { t: 'jump', index: 2 }, t - 10 * MIN);
+        s = reduceGesture(s, { type: 'tap' }, t - 10 * MIN);
+        s = applyAct(s, { t: 'jump', index: 1 }, t - 2.5 * MIN);
+        s = reduceGesture(s, { type: 'tap' }, t - 2.5 * MIN);
+        s = applyAct(s, { t: 'jump', index: 0 }, t - 6 * MIN);
+        s = reduceGesture(s, { type: 'tap' }, t - 6 * MIN);
+        // A range timer that has passed its upper limit.
+        s = applyAct(s, { t: 'open', id: 'settle' }, t - 4 * MIN);
+        s = applyAct(s, { t: 'start' }, t - 4 * MIN);
+        s = reduceGesture(s, { type: 'tap' }, t - 4 * MIN);
+        s = applyAct(s, { t: 'home' }, t);
+        // Free timers: one finished 42 s ago (started from the glasses), one named and running, one long one.
+        s = applyAct(s, { t: 'quickStart', seconds: 120 }, t - 2 * MIN - 42_000);
+        s = applyAct(s, { t: 'home' }, t);
+        s = addQuickTimer(s, 'Trypsin', 5 * 60, t - 3 * MIN - 20_000);
+        s = addQuickTimer(s, 'Gel run, 110 V, check the dye front', 90 * 60, t - 12 * MIN);
+        s = tick(s, t).state;
+        s = tick(s, t).state;
+        store.set(s);
+      }
+
+      function advance(ms) {
+        offset += ms;
+        step();
+        step();
+        update();
+      }
+
+      document.querySelector('.dev-bar').addEventListener('click', (event) => {
+        const what = event.target.closest('[data-dev]')?.dataset.dev;
+        if (what === 'demo') seedDemo();
+        if (what === '10s') advance(10_000);
+        if (what === '1m') advance(MIN);
+        if (what === '10m') advance(10 * MIN);
+        if (what === 'reset') store.set(fresh());
+      });
+
+      window.__timers = {
+        store, view, toasts, now, advance, seedDemo,
+        updates: () => updates,
+        reset: () => store.set(fresh()),
+        state: () => store.get(),
+      };
+      if (params.has('demo')) seedDemo();
+      update();
+    </script>
+  </body>
+</html>

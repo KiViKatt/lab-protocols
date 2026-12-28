@@ -1,0 +1,5188 @@
+{
+ "jove562-plan": {
+  "title": "Neurons · Plan + reagents",
+  "materials": [
+   "Sodium chloride (Sigma S9625)",
+   "Potassium chloride (Sigma P4504)",
+   "Na2HPO4 anhydrous (Sigma S0876)",
+   "KH2PO4 anhydrous (Sigma P5379)",
+   "HEPES free acid (Sigma H3375)",
+   "D-glucose (Sigma G8270)",
+   "Sucrose (Sigma S0389)",
+   "NaOH 1 N (Fisher SS266-1)",
+   "Poly-D-lysine (Sigma P7280)",
+   "Neurobasal medium (Gibco 21103-049)",
+   "B27 supplement 50x (Gibco 17504-044)",
+   "Papain suspension (Worthington LS003126)",
+   "L-cysteine (Sigma C7755)",
+   "APV or AP5 (Sigma A5282)",
+   "Bovine serum albumin (Sigma A7030)",
+   "Trypsin inhibitor (Sigma T9253)",
+   "Bacto Agar (Difco 0140-01)",
+   "Ultrapure water and ethanol",
+   "MEM with Earle salts, without L-glutamine (Gibco 11090-081)",
+   "Penicillin streptomycin (Gibco 15070-063)",
+   "Fetal bovine serum (Gibco 16140-071) or calf serum (Omega BC-04)",
+   "FDU, optional (Sigma F0503)"
+  ],
+  "ingredients": [],
+  "makes": null,
+  "steps": [
+   {
+    "text": "00.1 JoVE 562 / MOUSE CORTEX",
+    "body": [
+     "One 24-well plate assumed.",
+     "Warner 64-0703, 15 mm glass.",
+     "Follow approved lab SOPs."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "00 Plan the run",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "00.2 CONDITIONED MEDIUM",
+    "body": [
+     "Need cNBM/B27 on day 1.",
+     "If making it, plan to start",
+     "10-14 days before plating.",
+     "See separate notes 30-36."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "00 Plan the run",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "00.3 BEFORE STARTING",
+    "body": [
+     "Resolve L-cysteine for T1.",
+     "Check papain U/mL by lot.",
+     "Confirm 15 mm cell dose,",
+     "drop size and fill volume."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "00 Plan the run",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "00.4 ON THE GLASSES",
+    "body": [
+     "Tap starts a step's timer.",
+     "Timers keep running as you",
+     "move through the steps.",
+     "Keep a lab timer as backup."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "00 Plan the run",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "01.1 WATER CHECK",
+    "body": [
+     "Use cell-culture-grade water",
+     "with low endotoxin.",
+     "Use autoclaved ddH2O only",
+     "from a validated supply."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "01 Water and DS A",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "01.2 DS STOCK A / SALTS",
+    "body": [
+     "80.0 g NaCl + 4.0 g KCl",
+     "0.24 g Na2HPO4, anhydrous",
+     "0.30 g KH2PO4, anhydrous"
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "01 Water and DS A",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "01.3 DS STOCK A / 500 mL",
+    "body": [
+     "Dissolve all four salts in",
+     "400 mL ultrafiltered water.",
+     "Bring to 500 mL with water.",
+     "Autoclave. Label. Store 4 °C."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "01 Water and DS A",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "02.1 DS STOCK B / 250 mL",
+    "body": [
+     "20.97 g HEPES free acid",
+     "in 200 mL ultrafiltered water.",
+     "Bring to 250 mL with water.",
+     "Autoclave. Label. Store 4 °C."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "02 DS B and working DS",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "02.2 DISSECTING SOLUTION / DS",
+    "body": [
+     "400 mL ultrafiltered water",
+     "25 mL stock A + 14 mL stock B",
+     "3.0 g D-glucose",
+     "7.5 g sucrose"
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "02 DS B and working DS",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "02.3 WORKING DS / 500 mL",
+    "body": [
+     "Dissolve. Use 1 N NaOH",
+     "to adjust to pH 7.4.",
+     "Bring to 500 mL with water.",
+     "Autoclave. Label. Store 4 °C."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "02 DS B and working DS",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "03.1 POLY-D-LYSINE / PDL",
+    "body": [
+     "1 mg/mL in sterile water.",
+     "Dispense 1 mL per vial.",
+     "Store at -20 °C up to 3 months."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "03 Frozen stocks",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "03.2 APV / ABOUT 5 mM",
+    "body": [
+     "Dissolve 10 mg in 10 mL",
+     "sterile water. Mix well.",
+     "180 µL per vial at -20 °C."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "03 Frozen stocks",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "03.3 BSA/TI STOCK",
+    "body": [
+     "1 g bovine serum albumin",
+     "1 g trypsin inhibitor",
+     "Dissolve both in 10 mL DS.",
+     "Set pH 7.4 with 1 N NaOH."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "03 Frozen stocks",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "03.4 BSA/TI / FINISH",
+    "body": [
+     "Filter through 0.2 µm.",
+     "400 µL per vial at -20 °C.",
+     "Label all stocks. Use lab",
+     "expiry for APV and BSA/TI."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "03 Frozen stocks",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "04.1 MOUNTING AGAR",
+    "body": [
+     "Dissolve 4 g Bacto Agar",
+     "in 100 mL sterile water.",
+     "Store at 4 °C."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "04 Agar and NaOH",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "04.2 BEFORE MOUNTING",
+    "body": [
+     "Melt agar in the microwave.",
+     "Pour into a 35 mm dish.",
+     "Let cool and set.",
+     "Cut a block for the slicer."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "04 Agar and NaOH",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "04.3 NaOH / CALCULATED",
+    "body": [
+     "For 10 mL of 0.1 N NaOH,",
+     "add 1 mL of 1 N NaOH",
+     "to 9 mL water per lab SOP.",
+     "Label 0.1 N for enzyme."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "04 Agar and NaOH",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "04.4 CHECK BOTTLE LABEL",
+    "body": [
+     "1 N NaOH for pH adjustment.",
+     "0.1 N NaOH for enzyme.",
+     "Have 70% ethanol ready."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "04 Agar and NaOH",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "05.1 BEFORE MIXING",
+    "body": [
+     "Thaw classic B27 overnight",
+     "at 4 °C. Work aseptically.",
+     "NBM means Neurobasal medium."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "05 Fresh NBM B27",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "05.2 JoVE NBM/B27 RECIPE",
+    "body": [
+     "Add 10 mL of 50x B27",
+     "to 500 mL Neurobasal.",
+     "Mix gently. Total 510 mL.",
+     "Dispense 40 mL aliquots."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "05 Fresh NBM B27",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "05.3 FRESH MEDIUM",
+    "body": [
+     "Label and store at 4 °C.",
+     "Protect from light.",
+     "Plan to use within 1 week",
+     "based on Gibco guidance."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "05 Fresh NBM B27",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "05.4 KEEP SEPARATE",
+    "body": [
+     "cNBM/B27 is conditioned.",
+     "Use lab storage and expiry",
+     "for the conditioned medium.",
+     "See notes 30-36 if making it."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "05 Fresh NBM B27",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "jove562-glass": {
+  "title": "Neurons · Day -1 glass",
+  "materials": [],
+  "ingredients": [],
+  "makes": null,
+  "steps": [
+   {
+    "text": "06.1 GLASS CHECK",
+    "body": [
+     "Warner CS-15R / 64-0703",
+     "15 mm round, No. 1",
+     "Check fit in your plate."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "06 Day -1 glass",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "06.2 CLEAN BEFORE COATING",
+    "body": [
+     "Use the lab's validated",
+     "neuronal glass cleaning SOP.",
+     "Rinse and sterilize per SOP.",
+     "Ensure no solvent remains."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "06 Day -1 glass",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "06.3 SET IN WELLS",
+    "body": [
+     "Use sterile forceps.",
+     "Seat one slip flat per well.",
+     "JoVE used 12 mm glass.",
+     "Confirm your 15 mm method."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "06 Day -1 glass",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "06.4 CHECK SURFACE PREP",
+    "body": [
+     "JoVE 562 does not prescribe",
+     "an acid wash or a bake.",
+     "Test attachment in a pilot."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "06 Day -1 glass",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "07.1 PDL / ASEPTIC PREP",
+    "body": [
+     "Thaw 1 mL of 1 mg/mL stock.",
+     "Keep thawed PDL on ice.",
+     "Mix with 9 mL sterile",
+     "ultrafiltered water."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "07 Day -1 coat",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "07.2 PDL / 100 µg/mL",
+    "body": [
+     "24-well adaptation",
+     "Use 300 µL per whole well.",
+     "24 wells take 7.2 mL",
+     "plus handling losses."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "07 Day -1 coat",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "07.3 CHECK THE GLASS",
+    "body": [
+     "Cover the full top surface.",
+     "Keep glass flat, bubble-free.",
+     "Leave covered overnight",
+     "at room temperature."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "07 Day -1 coat",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "07.4 BEFORE YOU LEAVE",
+    "body": [
+     "Check DS and NBM/B27.",
+     "Confirm cNBM/B27 for day 1.",
+     "Next morning start at 08."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "07 Day -1 coat",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "jove562-day0": {
+  "title": "Neurons · Day 0 isolation",
+  "materials": [
+   "PDL-coated plates or sterile coverslips, 35-mm and 60-mm dishes, sterile water, cold DS and the prepared buffers",
+   "Sterile 15-mL and 50-mL tubes, aliquot tubes, glass Pasteur pipettes, 5-, 10- and 25-mL pipettes, 5-mL syringes, filters and micropipette tips",
+   "Tissue-culture hood, dissection microscope, vibrating microtome and blade, scissors, forceps, spatulas, razor, filter-paper disks, agar block and superglue",
+   "Pulled glass needles and trituration pipettes with decreasing bores",
+   "Access to a 37 °C and 5% CO2 incubator, ice, autoclave, refrigerator and freezer",
+   "Warm NBM/B27 for plating; conditioned NBM/B27 ready for the next day"
+  ],
+  "ingredients": [],
+  "makes": null,
+  "steps": [
+   {
+    "text": "08.1 STOP / T1 L-CYSTEINE",
+    "body": [
+     "JoVE recipes conflict.",
+     "Verify stock, mg and µL by SOP",
+     "before mixing or collecting."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": true,
+    "section": "08 Day 0 checks",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "08.2 CHECK 15 mm PLAN",
+    "body": [
+     "Fill in 11 and 19 per SOP.",
+     "Check cell dose and volumes.",
+     "Verify papain lot U/mL.",
+     "Confirm day 1 cNBM/B27."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "08 Day 0 checks",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "08.3 BEFORE GLOVING",
+    "body": [
+     "Wear required eye protection.",
+     "Have a lab timer ready."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "08 Day 0 checks",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "08.4 START ASEPTIC WORK",
+    "body": [
+     "Check hood and microscope.",
+     "Set incubator to 37 °C, 5% CO2.",
+     "Stage cold DS, ice and media.",
+     "Use clean hands for controls."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "08 Day 0 checks",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "09.1 AFTER OVERNIGHT PDL",
+    "body": [
+     "Aspirate PDL aseptically.",
+     "Rinse with sterile water.",
+     "Aspirate after each rinse.",
+     "Count 5 rinses total."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": 5,
+    "hold": false,
+    "section": "09 Rinse and set up",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "09.2 DRY THE GLASS",
+    "body": [
+     "Remove all rinse water.",
+     "Let slips dry completely",
+     "in the hood. Cover plate."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "09 Rinse and set up",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "09.3 DISSECTION TOOLS",
+    "body": [
+     "Sterile forceps, scissors,",
+     "spatulas and razor.",
+     "Let any ethanol dry off.",
+     "Set out pulled glass needles."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "09 Rinse and set up",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "09.4 CHECK SUPPLIES",
+    "body": [
+     "Pulled pipettes, wide to fine.",
+     "Sterile Pasteur pipettes.",
+     "5 mL syringe, 0.2 µm filter.",
+     "35 mm and 60 mm dishes."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "09 Rinse and set up",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "10.1 LABEL SIX 15 mL TUBES",
+    "body": [
+     "T1  Papain enzyme",
+     "T2  HIGH 1     T3  HIGH 2",
+     "T4  LOW 1      T5  LOW 2",
+     "T6  LOW 3"
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "10 Tubes and washes",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "10.2 RESERVE DS",
+    "body": [
+     "Set aside a 10 mL DS wash.",
+     "Extra cold DS for slicer,",
+     "60 mm collection dish and",
+     "35 mm slice dish marked DS 2."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "10 Tubes and washes",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "10.3 THAW ONE VIAL EACH",
+    "body": [
+     "APV, about 5 mM / 180 µL",
+     "BSA/TI stock / 400 µL",
+     "Use fresh working solutions.",
+     "TI means trypsin inhibitor."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "10 Tubes and washes",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "11.1 STOP / VERIFY CYSTEINE",
+    "body": [
+     "SOP stock ____ mg/mL",
+     "Use ____ µL for ____ mg.",
+     "Hold T1 if unconfirmed."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": true,
+    "section": "11 T1 enzyme",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 3
+   },
+   {
+    "text": "11.2 PAPAIN / CHECK LOT",
+    "body": [
+     "Lot ____ U/mL. Use ____ µL.",
+     "50 U / lot U/mL gives mL.",
+     "Multiply mL by 1000 for µL."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "11 T1 enzyme",
+    "ingredient": null,
+    "blankStart": 3,
+    "blankCount": 2
+   },
+   {
+    "text": "11.3 T1 / START WITH 5 mL DS",
+    "body": [
+     "Add fresh L-cysteine per SOP.",
+     "Add 7 µL of 0.1 N NaOH.",
+     "Add 50 µL of 5 mM APV.",
+     "Add 50 U papain."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "11 T1 enzyme",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "11.4 T1 / WAIT FOR CLEAR",
+    "body": [
+     "Keep at room temperature.",
+     "Hold if still cloudy.",
+     "Filter just before use.",
+     "Keep T1 separate from ice."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "11 T1 enzyme",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "12.1 HIGH / MIX ONCE",
+    "body": [
+     "3 mL DS",
+     "300 µL BSA/TI stock",
+     "30 µL of 5 mM APV",
+     "Mix gently. Avoid bubbles."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "12 T2 to T6 inhibitors",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "12.2 HIGH / SPLIT",
+    "body": [
+     "T2 HIGH 1 gets 1.5 mL.",
+     "T3 HIGH 2 gets 1.5 mL.",
+     "Keep both tubes on ice."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "12 T2 to T6 inhibitors",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "12.3 LOW / MIX ONCE",
+    "body": [
+     "8 mL DS",
+     "80 µL BSA/TI stock",
+     "80 µL of 5 mM APV",
+     "Mix gently. Avoid bubbles."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "12 T2 to T6 inhibitors",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "12.4 LOW / SPLIT",
+    "body": [
+     "T4 LOW 1 gets 2.6 mL.",
+     "T5 LOW 2 gets 2.6 mL.",
+     "T6 LOW 3 gets 2.6 mL.",
+     "Keep T2 through T6 on ice."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "12 T2 to T6 inhibitors",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "13.1 BEFORE COLLECTION",
+    "body": [
+     "Verify T1 is clear.",
+     "Check T2 to T6 on ice.",
+     "Stage sterile slicer blade.",
+     "Glue agar block to support."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "13 Mount the brain",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "13.2 COLD COLLECTION DISH",
+    "body": [
+     "60 mm dish, Whatman disk",
+     "and cold DS. Check animal SOP."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "13 Mount the brain",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "13.3 E17-18 OR POSTNATAL",
+    "body": [
+     "Collect brain per animal SOP.",
+     "Place on disk in cold DS.",
+     "Remove cerebellum with",
+     "a sterile razor blade."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "13 Mount the brain",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "13.4 MOUNT ON SUPPORT",
+    "body": [
+     "Lift with a spatula.",
+     "Drain on filter paper.",
+     "Glue with caudal side up,",
+     "ventral side facing agar."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "13 Mount the brain",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "14.1 VIBRASLICER / COLD DS",
+    "body": [
+     "Fill chamber. Check settings.",
+     "JoVE speed dial 8-9.",
+     "Start at olfactory bulb."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "14 Slice and dissect",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "14.2 CORONAL SECTIONS",
+    "body": [
+     "Start with 200-400 µm cuts.",
+     "At cortex switch to 600 µm.",
+     "Move slices to 35 mm DS 2",
+     "with a wide glass pipette."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "14 Slice and dissect",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "14.3 UNDER THE MICROSCOPE",
+    "body": [
+     "Use pulled glass needles.",
+     "Isolate cortex. Peel meninges.",
+     "Separate cortical rind from",
+     "the thalamocortical tract."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "14 Slice and dissect",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "14.4 CUT THE RIND",
+    "body": [
+     "Cut into 0.5-1 mm pieces.",
+     "Check T1 is clear.",
+     "Stage a sterile 35 mm dish."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "14 Slice and dissect",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "15.1 FILTER T1",
+    "body": [
+     "Only use clear enzyme.",
+     "Fit a 0.2 µm syringe filter.",
+     "Filter into the sterile",
+     "35 mm enzyme dish."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "15 Digest 30 min",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "15.2 DIGEST / 30 MIN",
+    "body": [
+     "Move cortex into enzyme.",
+     "Incubate at 37 °C for 30 min.",
+     "Set timer. Record end time."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 1800,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "15 Digest 30 min",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "15.3 DURING DIGESTION",
+    "body": [
+     "Clean hood, slicer and tools.",
+     "Put 5 mL warm NBM/B27",
+     "in a clean 60 mm dish.",
+     "Stage the 10 mL DS wash."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "15 Digest 30 min",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "15.4 LINE UP WASHES",
+    "body": [
+     "DS first, then T2 to T6.",
+     "Two HIGH, then three LOW.",
+     "Neurons settle by gravity.",
+     "Do not centrifuge here."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "15 Digest 30 min",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "16.1 AFTER 30 MIN DIGEST",
+    "body": [
+     "Transfer tissue to 10 mL DS.",
+     "Let settle for 1 min.",
+     "Move tissue to T2 next."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 60,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "16 DS and high washes",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "16.2 T2 / HIGH 1 OF 2",
+    "body": [
+     "Transfer tissue to T2.",
+     "Swirl gently.",
+     "Let settle for 2-3 min.",
+     "Next is T3 HIGH."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 120,
+     "maxSeconds": 180,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "16 DS and high washes",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "16.3 T3 / HIGH 2 OF 2",
+    "body": [
+     "Transfer tissue to T3.",
+     "Swirl gently.",
+     "Let settle for 2-3 min.",
+     "Next is T4 LOW."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 120,
+     "maxSeconds": 180,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "16 DS and high washes",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "17.1 T4 / LOW 1 OF 3",
+    "body": [
+     "Transfer tissue to T4.",
+     "Swirl gently.",
+     "Let settle for 2-3 min.",
+     "Next is T5 LOW."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 120,
+     "maxSeconds": 180,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "17 Low washes",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "17.2 T5 / LOW 2 OF 3",
+    "body": [
+     "Transfer tissue to T5.",
+     "Swirl gently.",
+     "Let settle for 2-3 min.",
+     "Next is T6 LOW."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 120,
+     "maxSeconds": 180,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "17 Low washes",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "17.3 T6 / LOW 3 OF 3",
+    "body": [
+     "Transfer tissue to T6.",
+     "Swirl gently.",
+     "Let settle for 2-3 min.",
+     "Next is warm NBM/B27."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 120,
+     "maxSeconds": 180,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "17 Low washes",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "18.1 AFTER T6",
+    "body": [
+     "Move tissue to the 60 mm dish",
+     "with 5 mL warm NBM/B27.",
+     "Remove debris under the",
+     "dissection microscope."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "18 Dissociate gently",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "18.2 TRITURATE GENTLY",
+    "body": [
+     "Use pulled glass pipettes.",
+     "Start with the widest bore.",
+     "Pass each piece gently.",
+     "Progress to narrower bores."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "18 Dissociate gently",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "18.3 COLLECT CELLS",
+    "body": [
+     "Transfer to a 15 mL tube",
+     "with remaining NBM/B27.",
+     "Use planned 15 mm density.",
+     "Include the dish medium."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "18 Dissociate gently",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "18.4 BEFORE PLATING",
+    "body": [
+     "Mix gently. Let big pieces",
+     "settle by gravity.",
+     "Check cell density per SOP."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "18 Dissociate gently",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 0
+   },
+   {
+    "text": "19.1 STOP / CHECK 15 mm DOSE",
+    "body": [
+     "____ cells in ____ µL per slip",
+     "Final ____ mL per well.",
+     "Hold if unconfirmed."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": true,
+    "section": "19 Plate on 15 mm",
+    "ingredient": null,
+    "blankStart": 5,
+    "blankCount": 3
+   },
+   {
+    "text": "19.2 PLATE ON GLASS",
+    "body": [
+     "Check glass is dry and flat.",
+     "Place the confirmed cell",
+     "suspension drop on each slip.",
+     "Keep plate level."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "19 Plate on 15 mm",
+    "ingredient": null,
+    "blankStart": 8,
+    "blankCount": 0
+   },
+   {
+    "text": "19.3 ATTACH / 60 MIN",
+    "body": [
+     "Incubate at 37 °C, 5% CO2.",
+     "Set a timer for 1 hour.",
+     "Wait before flooding wells."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 3600,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "19 Plate on 15 mm",
+    "ingredient": null,
+    "blankStart": 8,
+    "blankCount": 0
+   },
+   {
+    "text": "19.4 AFTER 1 HOUR",
+    "body": [
+     "Gently add warm NBM/B27",
+     "to the planned well volume.",
+     "Label plate and record time.",
+     "Return to 37 °C, 5% CO2."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "19 Plate on 15 mm",
+    "ingredient": null,
+    "blankStart": 8,
+    "blankCount": 0
+   }
+  ]
+ },
+ "jove562-feeds": {
+  "title": "Neurons · Feeding",
+  "materials": [],
+  "ingredients": [],
+  "makes": null,
+  "steps": [
+   {
+    "text": "20.1 NEXT DAY / 24 WELLS",
+    "body": [
+     "Check attachment and wells.",
+     "Use conditioned NBM/B27.",
+     "Confirm identity and expiry.",
+     "Verify well capacity."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "20 Day 1 feed",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "20.2 DAY 1 / ADD",
+    "body": [
+     "Add 0.5 mL cNBM/B27 per well.",
+     "Keep existing medium in place.",
+     "Allow 12 mL plus losses.",
+     "Return to 37 °C, 5% CO2."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "20 Day 1 feed",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "20.3 RECORD",
+    "body": [
+     "Log feed date and plate ID.",
+     "Schedule the next exchange",
+     "in 2-3 days.",
+     "Use note 21 for later feeds."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "20 Day 1 feed",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "21.1 EVERY 2-3 DAYS",
+    "body": [
+     "Check culture and feed log.",
+     "Use fresh conditioned NBM/B27.",
+     "Check label and expiry."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "21 Later feeds",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "21.2 REPLACE / PER WELL",
+    "body": [
+     "Remove 0.5 mL medium.",
+     "Add 0.5 mL cNBM/B27.",
+     "Return to 37 °C, 5% CO2.",
+     "Log next feed in 2-3 days."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "21 Later feeds",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "21.3 OPTIONAL / DAYS 3-5",
+    "body": [
+     "Only if glial suppression",
+     "is in your approved plan.",
+     "JoVE target is 5 µM FDU final.",
+     "Use full well volume for dose."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "21 Later feeds",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "jove562-cnbm": {
+  "title": "Neurons · Conditioned medium",
+  "materials": [
+   "Three P0-P3 mouse brains",
+   "Four suitable culture bottles",
+   "MEM/serum medium",
+   "NBM/B27",
+   "Cold DS",
+   "PDL stock, 3 × 1 mL aliquots"
+  ],
+  "ingredients": [],
+  "makes": null,
+  "steps": [
+   {
+    "text": "30.1 NON-NEURONAL CULTURE",
+    "body": [
+     "Skip 30-36 if cNBM/B27",
+     "is already available.",
+     "Allow 10-14 days as a plan",
+     "before neuron plating."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "30 Conditioned medium",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "30.2 SEPARATE CULTURE CLOCK",
+    "body": [
+     "JoVE uses 3 P0-P3 brains",
+     "for 4 Nunc culture bottles.",
+     "Confirm vessel and rotor.",
+     "Use approved animal SOP."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "30 Conditioned medium",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "30.3 BEFORE STARTING",
+    "body": [
+     "Check note 33 and lab fills.",
+     "Plan 401 mL MEM/serum now,",
+     "400 mL for the first feed",
+     "plus losses and later feeds."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "30 Conditioned medium",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "31.1 MEM / NON-NEURONAL",
+    "body": [
+     "Use MEM with Earle's salts,",
+     "without L-glutamine.",
+     "Keep 435 mL of 500 mL.",
+     "Reserve MEM for glucose."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "31 MEM and serum",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "31.2 1 M GLUCOSE / CALCULATED",
+    "body": [
+     "Dissolve 1.802 g D-glucose",
+     "in MEM. Bring to 10 mL",
+     "final volume with MEM.",
+     "Use sterile lab procedure."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "31 MEM and serum",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "31.3 MIX / 500 mL TOTAL",
+    "body": [
+     "435 mL MEM",
+     "5 mL Pen/Strep 15070-063",
+     "10 mL of 1 M glucose",
+     "50 mL FBS or calf serum"
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "31 MEM and serum",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "31.4 FINISH",
+    "body": [
+     "Mix gently. Label aliquots.",
+     "Store at 4 °C per lab expiry.",
+     "Keep separate from NBM/B27."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "31 MEM and serum",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "32.1 BOTTLES ONLY",
+    "body": [
+     "3 mL of 1 mg/mL PDL stock",
+     "plus 27 mL sterile water.",
+     "Mix to get 30 mL working PDL."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "32 Coat four bottles",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "32.2 COAT EACH FOR 1 MIN",
+    "body": [
+     "Cover growth surfaces in #1.",
+     "Transfer the same 30 mL",
+     "to #2, then #3, then #4.",
+     "Allow 1 min in each bottle."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 60,
+     "rounds": 4
+    },
+    "count": null,
+    "hold": false,
+    "section": "32 Coat four bottles",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "32.3 RINSE TWICE",
+    "body": [
+     "Use sterile water per SOP.",
+     "JoVE's 150 mL is unclear",
+     "per bottle versus whole set.",
+     "Confirm before rinsing."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "32 Coat four bottles",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "33.1 STOP / BOTTLES ONLY",
+    "body": [
+     "Check JoVE p4 unit errors.",
+     "150 µL DS and 7 µL NaOH",
+     "are inferred. Confirm both",
+     "against SOP before use."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": true,
+    "section": "33 Bottle enzyme check",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "33.2 IF CONFIRMED / BOTTLES",
+    "body": [
+     "Dissolve 0.8 mg L-cysteine",
+     "in 150 µL DS. Mix well.",
+     "Transfer all into 5 mL DS."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "33 Bottle enzyme check",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "33.3 IF CONFIRMED / BOTTLES",
+    "body": [
+     "Add 50 U papain by lot.",
+     "Add 7 µL of 0.1 N NaOH.",
+     "Keep separate from T1."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "33 Bottle enzyme check",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "33.4 STAGE BOTTLE WASHES",
+    "body": [
+     "Label three 15 mL tubes.",
+     "Add 10 mL DS to each.",
+     "Dry tools after 70% ethanol."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "33 Bottle enzyme check",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "34.1 NON-NEURONAL ONLY",
+    "body": [
+     "Collect per animal SOP.",
+     "Put 3 P0-P3 brains in",
+     "cold DS in a 35 mm dish.",
+     "Chop to fit glass pipette."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "34 Bottle tissue",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "34.2 BOTTLE DIGEST",
+    "body": [
+     "Pipette off DS.",
+     "Filter enzyme, 0.2 µm.",
+     "Add enzyme to tissue.",
+     "37 °C, CO2-free for 30 min."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 1800,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "34 Bottle tissue",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "34.3 BOTTLES / WASH 1",
+    "body": [
+     "Move tissue to DS tube 1.",
+     "Minimize enzyme carryover.",
+     "Spin per validated rotor SOP.",
+     "JoVE used 1500 rpm for 30 sec."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "34 Bottle tissue",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "34.4 BOTTLE WASHES 2 AND 3",
+    "body": [
+     "Repeat in DS tubes 2 and 3.",
+     "Spin each time. Keep tissue."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "34 Bottle tissue",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "35.1 NON-NEURONAL ONLY",
+    "body": [
+     "Put 38 mL MEM/serum",
+     "in a sterile 50 mL tube.",
+     "Put 3 mL MEM/serum",
+     "in a 35 mm dish."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "35 Plate four bottles",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "35.2 DISSOCIATE",
+    "body": [
+     "Move tissue to the dish.",
+     "Triturate gently with P1000.",
+     "Transfer suspension to",
+     "the 38 mL tube and mix."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "35 Plate four bottles",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "35.3 EACH OF 4 BOTTLES",
+    "body": [
+     "Stand bottles upright to fill.",
+     "Add 90 mL MEM/serum",
+     "and 10 mL cell suspension",
+     "to each coated bottle."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "35 Plate four bottles",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "35.4 START BOTTLE DAY 0",
+    "body": [
+     "Label as non-neuronal.",
+     "Add date and initials.",
+     "Incubate at 37 °C, 5% CO2."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "35 Plate four bottles",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "36.1 BOTTLE DAY 3 OR 4",
+    "body": [
+     "Replace all growth medium",
+     "with 100 mL warm MEM/serum",
+     "per bottle."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "36 Collect cNBM B27",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "36.2 BOTTLE DAYS 7-10",
+    "body": [
+     "Check for confluence.",
+     "When confluent, change to",
+     "NBM/B27 at lab fill volume.",
+     "Condition overnight."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "36 Collect cNBM B27",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "36.3 NEXT DAY / COLLECT",
+    "body": [
+     "Filter cNBM/B27 at 0.22 µm.",
+     "Aliquot 40 mL. Date and label.",
+     "Use lab storage and expiry.",
+     "Return bottles to MEM/serum."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "36 Collect cNBM B27",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "36.4 REPEAT",
+    "body": [
+     "After 2-3 days in MEM/serum,",
+     "switch to NBM/B27 again.",
+     "Collect the following day.",
+     "Repeat for about 2 weeks."
+    ],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "36 Collect cNBM B27",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "starter-if": {
+  "title": "Free-floating IF",
+  "materials": [
+   "Fixed brain sections (30–50 µm) in PBS",
+   "PBS, PBS-T (0.3% Triton X-100)",
+   "Blocking buffer (5% normal serum in PBS-T)",
+   "Primary and secondary antibodies",
+   "DAPI, mounting medium, slides, coverslips",
+   "24-well plate, fine brush, orbital shaker"
+  ],
+  "ingredients": [],
+  "makes": null,
+  "steps": [
+   {
+    "text": "Transfer sections to a 24-well plate with PBS. Wash 3 × 5 min on the shaker.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 300,
+     "rounds": 3
+    },
+    "count": null,
+    "hold": false,
+    "section": "Day 1",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Permeabilize and block in blocking buffer for 1 h at RT.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "300–500 µL per well"
+    ],
+    "timer": {
+     "seconds": 3600,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "Day 1",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Incubate in primary antibody diluted in blocking buffer, overnight at 4 °C on the shaker.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Seal the plate with parafilm",
+     "Record antibody, lot and dilution"
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Day 1",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Wash 3 × 10 min in PBS-T.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 600,
+     "rounds": 3
+    },
+    "count": null,
+    "hold": false,
+    "section": "Day 2",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Incubate in secondary antibody in blocking buffer for 2 h at RT.",
+    "body": [],
+    "warnings": [
+     "Keep sections in the dark from here on"
+    ],
+    "notes": [],
+    "timer": {
+     "seconds": 7200,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "Day 2",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Wash 3 × 10 min in PBS-T.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 600,
+     "rounds": 3
+    },
+    "count": null,
+    "hold": false,
+    "section": "Day 2",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Counterstain with DAPI in PBS for 10 min.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 600,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "Day 2",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Wash 2 × 5 min in PBS.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 300,
+     "rounds": 2
+    },
+    "count": null,
+    "hold": false,
+    "section": "Day 2",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Mount sections on slides with a fine brush. Let them dry until just tacky.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Day 2",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Add mounting medium and coverslip. Avoid bubbles.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Day 2",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Cure flat in the dark, then store at 4 °C. Label slides.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Day 2",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "starter-slice": {
+  "title": "Acute slice prep",
+  "materials": [
+   "Cutting solution (ice-cold, sucrose- or NMDG-based)",
+   "Recording aCSF",
+   "Carbogen (95% O₂ / 5% CO₂)",
+   "Vibratome, fresh blade, cyanoacrylate glue",
+   "Dissection tools, filter paper, transfer pipette",
+   "Recovery chamber in 32–34 °C water bath"
+  ],
+  "ingredients": [],
+  "makes": null,
+  "steps": [
+   {
+    "text": "Bubble cutting solution and aCSF with carbogen for at least 15 min.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Check pH 7.3–7.4 and osmolarity"
+    ],
+    "timer": {
+     "seconds": 900,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "Setup",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Chill the cutting solution to an icy slush. Chill the vibratome stage and buffer tray.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Setup",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Fill the recovery chamber with carbogenated aCSF and warm it to 32–34 °C.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Setup",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Mount and align a fresh blade. Set section thickness (typically 250–350 µm).",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Setup",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Anesthetize and decapitate the animal as in your approved animal protocol.",
+    "body": [],
+    "warnings": [
+     "Work fast from here: brain into cold solution in under 1 min"
+    ],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Dissection",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Remove the brain into ice-cold cutting solution. Let it chill for 1 min.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 60,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "Dissection",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Block the brain for your plane of section on filter paper.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Dissection",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Glue the block to the stage. Submerge immediately in cold carbogenated cutting solution.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Dissection",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Cut slices at slow advance speed with high amplitude.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Keep the bath cold and bubbling"
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Slicing",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Transfer each slice to the warm recovery chamber as it comes off.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Slicing",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Recover slices for 30 min at 32–34 °C.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 1800,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "Slicing",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Move the chamber to room temperature. Rest slices for at least 30 min before recording.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 1800,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "Slicing",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "starter-perfusion": {
+  "title": "Transcardial perfusion",
+  "materials": [
+   "Anesthetic as in your approved animal protocol",
+   "Ice-cold PBS (or saline), with heparin if used",
+   "Ice-cold 4% PFA in PBS",
+   "Perfusion pump or gravity line, blunted needle",
+   "Dissection tools, perfusion tray in fume hood",
+   "Labeled tubes with 4% PFA for post-fixation",
+   "30% sucrose in PBS"
+  ],
+  "ingredients": [],
+  "makes": null,
+  "steps": [
+   {
+    "text": "Prime the line with PBS. Remove all air bubbles.",
+    "body": [],
+    "warnings": [
+     "PFA is toxic: fume hood, gloves, eye protection"
+    ],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Setup",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Set the flow rate for the species and age. Keep PBS and PFA on ice.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Setup",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Deeply anesthetize the animal. Confirm loss of the toe-pinch reflex before starting.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Perfusion",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Open the abdomen below the ribcage, cut the diaphragm and open the chest to expose the heart.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Perfusion",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Insert the needle into the left ventricle. Cut the right atrium.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Perfusion",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Perfuse with ice-cold PBS until the liver clears and the outflow runs clear.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Usually 2–3 min for an adult mouse"
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Perfusion",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Switch to ice-cold 4% PFA. Perfuse until the body is stiff.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Fixation tremors are a good sign; usually 5–8 min for an adult mouse"
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Perfusion",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Decapitate, remove the brain and place it in 4% PFA.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Collection",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Post-fix overnight at 4 °C.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Collection",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Rinse in PBS, then cryoprotect in 30% sucrose at 4 °C until the brain sinks.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Collection",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Flush the line with water. Dispose of PFA waste as hazardous waste.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Collection",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "starter-hotshot": {
+  "title": "HotSHOT genotyping",
+  "materials": [
+   "Tail or ear biopsies in labeled tubes",
+   "Alkaline lysis buffer (25 mM NaOH, 0.2 mM EDTA)",
+   "Neutralization buffer (40 mM Tris-HCl, pH 5; do not adjust)",
+   "PCR master mix, primers, nuclease-free water",
+   "Positive, negative and no-template controls",
+   "Agarose, TAE or TBE, DNA stain, ladder"
+  ],
+  "ingredients": [],
+  "makes": null,
+  "steps": [
+   {
+    "text": "Add 75 µL alkaline lysis buffer to each biopsy. Make sure the tissue is submerged.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "DNA extraction",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Heat at 95 °C for 30 min.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 1800,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "DNA extraction",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Cool on ice for 5 min.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 300,
+     "rounds": 1
+    },
+    "count": null,
+    "hold": false,
+    "section": "DNA extraction",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Add 75 µL neutralization buffer. Vortex briefly and spin down.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Lysate keeps at 4 °C for the short term, −20 °C for longer"
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "DNA extraction",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Prepare the master mix on ice for all samples plus controls plus 10% extra.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "PCR",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Aliquot the master mix into PCR tubes. Add 1–2 µL lysate per reaction.",
+    "body": [],
+    "warnings": [
+     "Change tips between samples"
+    ],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "PCR",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Spin down, load the thermocycler and start the program for this line.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Note the program name and run time"
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "PCR",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Cast an agarose gel of the right percentage for your band sizes, with DNA stain.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Gel",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Load the ladder, controls and samples. Record the lane order.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Gel",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Run the gel until the bands are resolved.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "About 30 min at 120 V for a small gel"
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Gel",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Image the gel. Record genotypes against animal IDs.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Gel",
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-ds-a": {
+  "title": "DS stock A",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "NaCl",
+    "amount": {
+     "value": 80,
+     "unit": "g"
+    },
+    "amountText": "80.0 g"
+   },
+   {
+    "name": "KCl",
+    "amount": {
+     "value": 4,
+     "unit": "g"
+    },
+    "amountText": "4.0 g"
+   },
+   {
+    "name": "Na2HPO4 anhydrous",
+    "amount": {
+     "value": 0.24,
+     "unit": "g"
+    },
+    "amountText": "0.24 g"
+   },
+   {
+    "name": "KH2PO4 anhydrous",
+    "amount": {
+     "value": 0.3,
+     "unit": "g"
+    },
+    "amountText": "0.30 g"
+   },
+   {
+    "name": "Ultrapure water"
+   }
+  ],
+  "makes": {
+   "text": "500 mL",
+   "amount": {
+    "value": 500,
+    "unit": "mL"
+   }
+  },
+  "steps": [
+   {
+    "text": "80.0 g NaCl",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "NaCl",
+     "amount": {
+      "value": 80,
+      "unit": "g"
+     },
+     "amountText": "80.0 g"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "4.0 g KCl",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "KCl",
+     "amount": {
+      "value": 4,
+      "unit": "g"
+     },
+     "amountText": "4.0 g"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "0.24 g Na2HPO4 anhydrous",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "Na2HPO4 anhydrous",
+     "amount": {
+      "value": 0.24,
+      "unit": "g"
+     },
+     "amountText": "0.24 g"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "0.30 g KH2PO4 anhydrous",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "KH2PO4 anhydrous",
+     "amount": {
+      "value": 0.3,
+      "unit": "g"
+     },
+     "amountText": "0.30 g"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Ultrapure water",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "Ultrapure water"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Dissolve all four salts in approximately {400 mL} ultrapure water: {80.0 g} NaCl, {4.0 g} KCl, {0.24 g} Na2HPO4 anhydrous and {0.30 g} KH2PO4 anhydrous.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Use cell-culture-grade water with low endotoxin. Use autoclaved ddH2O only from a validated supply."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Bring to {500 mL} final volume; mix, transfer to an autoclavable bottle, and autoclave.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Label DS stock A, date and initials; store at 4 °C.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "This stock is used at a 1:20 dilution."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-ds-b": {
+  "title": "DS stock B",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "HEPES free acid",
+    "amount": {
+     "value": 20.97,
+     "unit": "g"
+    },
+    "amountText": "20.97 g"
+   },
+   {
+    "name": "Ultrapure water"
+   }
+  ],
+  "makes": {
+   "text": "250 mL",
+   "amount": {
+    "value": 250,
+    "unit": "mL"
+   }
+  },
+  "steps": [
+   {
+    "text": "20.97 g HEPES free acid",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "HEPES free acid",
+     "amount": {
+      "value": 20.97,
+      "unit": "g"
+     },
+     "amountText": "20.97 g"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Ultrapure water",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "Ultrapure water"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Dissolve {20.97 g} HEPES free acid in approximately {200 mL} ultrapure water.",
+    "body": [],
+    "warnings": [
+     "Verified correction: H3375 has a molecular weight of 238.30 g/mol, not the printed 283.3."
+    ],
+    "notes": [
+     "This recipe makes approximately 352 mM stock and 9.86 mM HEPES in working DS."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Bring to {250 mL} final volume; mix, transfer to an autoclavable bottle, and autoclave.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Label DS stock B, date and initials; store at 4 °C.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-ds": {
+  "title": "Working dissecting solution, DS",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "ultrapure water to start",
+    "amount": {
+     "value": 400,
+     "unit": "mL"
+    },
+    "amountText": "400 mL"
+   },
+   {
+    "name": "DS stock A",
+    "amount": {
+     "value": 25,
+     "unit": "mL"
+    },
+    "amountText": "25 mL"
+   },
+   {
+    "name": "DS stock B",
+    "amount": {
+     "value": 14,
+     "unit": "mL"
+    },
+    "amountText": "14 mL"
+   },
+   {
+    "name": "D-glucose",
+    "amount": {
+     "value": 3,
+     "unit": "g"
+    },
+    "amountText": "3.0 g"
+   },
+   {
+    "name": "sucrose",
+    "amount": {
+     "value": 7.5,
+     "unit": "g"
+    },
+    "amountText": "7.5 g"
+   },
+   {
+    "name": "NaOH 1 N, to adjust to pH 7.4"
+   }
+  ],
+  "makes": {
+   "text": "500 mL",
+   "amount": {
+    "value": 500,
+    "unit": "mL"
+   }
+  },
+  "steps": [
+   {
+    "text": "400 mL ultrapure water to start",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "ultrapure water to start",
+     "amount": {
+      "value": 400,
+      "unit": "mL"
+     },
+     "amountText": "400 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "25 mL DS stock A",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "DS stock A",
+     "amount": {
+      "value": 25,
+      "unit": "mL"
+     },
+     "amountText": "25 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "14 mL DS stock B",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "DS stock B",
+     "amount": {
+      "value": 14,
+      "unit": "mL"
+     },
+     "amountText": "14 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "3.0 g D-glucose",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "D-glucose",
+     "amount": {
+      "value": 3,
+      "unit": "g"
+     },
+     "amountText": "3.0 g"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "7.5 g sucrose",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "sucrose",
+     "amount": {
+      "value": 7.5,
+      "unit": "g"
+     },
+     "amountText": "7.5 g"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "NaOH 1 N, to adjust to pH 7.4",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "NaOH 1 N, to adjust to pH 7.4"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Combine {400 mL} ultrapure water to start + {25 mL} stock A + {14 mL} stock B + {3.0 g} D-glucose + {7.5 g} sucrose. Dissolve and mix.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Prepare stocks A and B first, then prepare working DS."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Adjust to pH 7.4 with 1 N NaOH.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Add water to {500 mL} final volume. Autoclave in a suitable bottle; label and store at 4 °C.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Calculated final concentrations: NaCl 136.9 mM; KCl 5.36 mM; Na2HPO4 0.169 mM; KH2PO4 0.220 mM; HEPES 9.86 mM; glucose 33.3 mM; sucrose 43.8 mM.",
+     "The paper does not specify a shelf life for DS."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Have a cold aliquot ready for dissection and washing on the culture day.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-pdl-stock": {
+  "title": "Poly-D-lysine stock",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "poly-D-lysine",
+    "amount": {
+     "value": 10,
+     "unit": "mg"
+    },
+    "amountText": "10 mg"
+   },
+   {
+    "name": "Sterile water"
+   }
+  ],
+  "makes": {
+   "text": "10 mL",
+   "amount": {
+    "value": 10,
+    "unit": "mL"
+   }
+  },
+  "steps": [
+   {
+    "text": "10 mg poly-D-lysine",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "poly-D-lysine",
+     "amount": {
+      "value": 10,
+      "unit": "mg"
+     },
+     "amountText": "10 mg"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Sterile water",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "Sterile water"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Prepare 1 mg/mL PDL in sterile water; for example, dissolve {10 mg} to {10 mL} final volume.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Use sterile technique for solutions that contact cells."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Dispense 1 mL aliquots; label and store at -20 °C for up to 3 months.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-pdl-working": {
+  "title": "PDL working solution 100 µg/mL",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "PDL stock, 1 mg/mL",
+    "amount": {
+     "value": 1,
+     "unit": "mL"
+    },
+    "amountText": "1 mL"
+   },
+   {
+    "name": "sterile water",
+    "amount": {
+     "value": 9,
+     "unit": "mL"
+    },
+    "amountText": "9 mL"
+   }
+  ],
+  "makes": {
+   "text": "10 mL",
+   "amount": {
+    "value": 10,
+    "unit": "mL"
+   }
+  },
+  "steps": [
+   {
+    "text": "1 mL PDL stock, 1 mg/mL",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "PDL stock, 1 mg/mL",
+     "amount": {
+      "value": 1,
+      "unit": "mL"
+     },
+     "amountText": "1 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "9 mL sterile water",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "sterile water",
+     "amount": {
+      "value": 9,
+      "unit": "mL"
+     },
+     "amountText": "9 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Thaw {1 mL} of 1 mg/mL stock. Keep the thawed stock on ice during preparation.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Use sterile technique for solutions that contact cells."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "For coating, mix {1 mL} stock + {9 mL} sterile water.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Working concentration: 0.1 mg/mL or 100 µg/mL.",
+     "Coating one full 24-well plate requires 7.2 mL working PDL, excluding handling losses."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-apv": {
+  "title": "APV stock, about 5 mM",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "APV",
+    "amount": {
+     "value": 10,
+     "unit": "mg"
+    },
+    "amountText": "10 mg"
+   },
+   {
+    "name": "sterile water",
+    "amount": {
+     "value": 10,
+     "unit": "mL"
+    },
+    "amountText": "10 mL"
+   }
+  ],
+  "makes": null,
+  "steps": [
+   {
+    "text": "10 mg APV",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "APV",
+     "amount": {
+      "value": 10,
+      "unit": "mg"
+     },
+     "amountText": "10 mg"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "10 mL sterile water",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "sterile water",
+     "amount": {
+      "value": 10,
+      "unit": "mL"
+     },
+     "amountText": "10 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Dissolve {10 mg} APV in {10 mL} sterile water. Mix well.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "This is approximately 5.07 mM, called 5 mM in the paper.",
+     "Use sterile technique for solutions that contact cells."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Dispense 180 µL aliquots; label and store at -20 °C.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "One aliquot covers the 160 µL used in a neuronal preparation.",
+     "No frozen shelf life is given for APV or BSA/inhibitor. Use lab expiry for APV and BSA/TI."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-bsa-ti": {
+  "title": "BSA / trypsin inhibitor stock",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "bovine serum albumin (BSA)",
+    "amount": {
+     "value": 1,
+     "unit": "g"
+    },
+    "amountText": "1 g"
+   },
+   {
+    "name": "trypsin inhibitor",
+    "amount": {
+     "value": 1,
+     "unit": "g"
+    },
+    "amountText": "1 g"
+   },
+   {
+    "name": "DS",
+    "amount": {
+     "value": 10,
+     "unit": "mL"
+    },
+    "amountText": "10 mL"
+   },
+   {
+    "name": "NaOH 1 N, to adjust to pH 7.4"
+   }
+  ],
+  "makes": null,
+  "steps": [
+   {
+    "text": "1 g bovine serum albumin (BSA)",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "bovine serum albumin (BSA)",
+     "amount": {
+      "value": 1,
+      "unit": "g"
+     },
+     "amountText": "1 g"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "1 g trypsin inhibitor",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "trypsin inhibitor",
+     "amount": {
+      "value": 1,
+      "unit": "g"
+     },
+     "amountText": "1 g"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "10 mL DS",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "DS",
+     "amount": {
+      "value": 10,
+      "unit": "mL"
+     },
+     "amountText": "10 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "NaOH 1 N, to adjust to pH 7.4",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "NaOH 1 N, to adjust to pH 7.4"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Dissolve {1 g} BSA + {1 g} trypsin inhibitor in {10 mL} DS, as written in the paper.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "The nominal stock concentration is approximately 100 mg/mL of each protein; the source adds proteins to 10 mL DS rather than specifying 10 mL final volume.",
+     "Use sterile technique for solutions that contact cells."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Adjust to pH 7.4 with 1 N NaOH.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Sterilize through a 0.2 µm syringe filter.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Dispense 400 µL aliquots; label and store at -20 °C.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "One aliquot covers the 380 µL used in a neuronal preparation.",
+     "No frozen shelf life is given for APV or BSA/inhibitor. Use lab expiry for APV and BSA/TI."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-naoh": {
+  "title": "0.1 N NaOH",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "NaOH 1 N",
+    "amount": {
+     "value": 1,
+     "unit": "mL"
+    },
+    "amountText": "1 mL"
+   },
+   {
+    "name": "water",
+    "amount": {
+     "value": 9,
+     "unit": "mL"
+    },
+    "amountText": "9 mL"
+   }
+  ],
+  "makes": {
+   "text": "10 mL",
+   "amount": {
+    "value": 10,
+    "unit": "mL"
+   }
+  },
+  "steps": [
+   {
+    "text": "1 mL NaOH 1 N",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "NaOH 1 N",
+     "amount": {
+      "value": 1,
+      "unit": "mL"
+     },
+     "amountText": "1 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "9 mL water",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "water",
+     "amount": {
+      "value": 9,
+      "unit": "mL"
+     },
+     "amountText": "9 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Calculated 0.1 N dilution: add {1 mL} of 1 N NaOH to {9 mL} water.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Prepare and handle under the lab procedure for sterile cell-culture solutions."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Label concentration and date. Label 0.1 N for enzyme.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "1 N NaOH for pH adjustment. 0.1 N NaOH for enzyme."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-agar": {
+  "title": "Mounting agar",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "Bacto Agar",
+    "amount": {
+     "value": 4,
+     "unit": "g"
+    },
+    "amountText": "4 g"
+   },
+   {
+    "name": "sterile water",
+    "amount": {
+     "value": 100,
+     "unit": "mL"
+    },
+    "amountText": "100 mL"
+   }
+  ],
+  "makes": null,
+  "steps": [
+   {
+    "text": "4 g Bacto Agar",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "Bacto Agar",
+     "amount": {
+      "value": 4,
+      "unit": "g"
+     },
+     "amountText": "4 g"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "100 mL sterile water",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "sterile water",
+     "amount": {
+      "value": 100,
+      "unit": "mL"
+     },
+     "amountText": "100 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Dissolve {4 g} Bacto Agar in {100 mL} sterile water (the published recipe, labeled 4%). Heat as needed to dissolve and keep the prepared agar at 4 °C.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "For an exact 4% w/v preparation, use {4 g} and bring to {100 mL} final volume. This final-volume convention is a calculated clarification of the paper recipe."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "When needed, melt the agar in a microwave, pour into a 35-mm dish, and allow to cool and set before cutting a mounting block.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-nbm-b27": {
+  "title": "NBM/B27 medium",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "B27 supplement 50x",
+    "amount": {
+     "value": 10,
+     "unit": "mL"
+    },
+    "amountText": "10 mL"
+   },
+   {
+    "name": "Neurobasal medium",
+    "amount": {
+     "value": 500,
+     "unit": "mL"
+    },
+    "amountText": "500 mL"
+   }
+  ],
+  "makes": {
+   "text": "510 mL",
+   "amount": {
+    "value": 510,
+    "unit": "mL"
+   }
+  },
+  "steps": [
+   {
+    "text": "10 mL B27 supplement 50x",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "B27 supplement 50x",
+     "amount": {
+      "value": 10,
+      "unit": "mL"
+     },
+     "amountText": "10 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "500 mL Neurobasal medium",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "Neurobasal medium",
+     "amount": {
+      "value": 500,
+      "unit": "mL"
+     },
+     "amountText": "500 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Thaw classic B27 overnight at 4 °C. Work aseptically.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Under sterile conditions, add {10 mL} B27 50x to {500 mL} Neurobasal; mix gently. Total {510 mL}.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Volume clarification: this is the literal paper recipe: {510 mL} total at approximately 0.98x B27. Exactly 1x would be {10 mL} B27 + {490 mL} basal medium. Record any change rather than silently switching formulations.",
+     "The checklist adds the B27 to one 500-mL Neurobasal bottle."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Make 40 mL aliquots, label and store at 4 °C. Protect from light.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "The paper gives no prepared-medium shelf life. Plan to use within 1 week based on Gibco guidance."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Have warm medium ready for the neuronal culture day.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-glucose": {
+  "title": "1 M glucose in MEM",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "D-glucose",
+    "amount": {
+     "value": 1.802,
+     "unit": "g"
+    },
+    "amountText": "1.802 g"
+   },
+   {
+    "name": "MEM with Earle salts, without L-glutamine"
+   }
+  ],
+  "makes": {
+   "text": "10 mL",
+   "amount": {
+    "value": 10,
+    "unit": "mL"
+   }
+  },
+  "steps": [
+   {
+    "text": "1.802 g D-glucose",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "D-glucose",
+     "amount": {
+      "value": 1.802,
+      "unit": "g"
+     },
+     "amountText": "1.802 g"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "MEM with Earle salts, without L-glutamine",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "MEM with Earle salts, without L-glutamine"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Calculated 1 M stock: dissolve {1.802 g} D-glucose in MEM and bring to {10 mL} final volume with MEM.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "The paper states 1.8 g per 10 mL MEM. The final-volume calculation above avoids volume ambiguity and gives the intended approximately 1 M concentration."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Prepare a sterile stock for cell culture using the lab procedure.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-mem-serum": {
+  "title": "MEM / serum medium",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "MEM with Earle salts, without L-glutamine",
+    "amount": {
+     "value": 435,
+     "unit": "mL"
+    },
+    "amountText": "435 mL"
+   },
+   {
+    "name": "penicillin streptomycin stock, per paper",
+    "amount": {
+     "value": 5,
+     "unit": "mL"
+    },
+    "amountText": "5 mL"
+   },
+   {
+    "name": "glucose stock, 1 M",
+    "amount": {
+     "value": 10,
+     "unit": "mL"
+    },
+    "amountText": "10 mL"
+   },
+   {
+    "name": "FBS or the specified bovine calf serum",
+    "amount": {
+     "value": 50,
+     "unit": "mL"
+    },
+    "amountText": "50 mL"
+   }
+  ],
+  "makes": {
+   "text": "500 mL",
+   "amount": {
+    "value": 500,
+    "unit": "mL"
+   }
+  },
+  "steps": [
+   {
+    "text": "435 mL MEM with Earle salts, without L-glutamine",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "MEM with Earle salts, without L-glutamine",
+     "amount": {
+      "value": 435,
+      "unit": "mL"
+     },
+     "amountText": "435 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "5 mL penicillin streptomycin stock, per paper",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "penicillin streptomycin stock, per paper",
+     "amount": {
+      "value": 5,
+      "unit": "mL"
+     },
+     "amountText": "5 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "10 mL glucose stock, 1 M",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "glucose stock, 1 M",
+     "amount": {
+      "value": 10,
+      "unit": "mL"
+     },
+     "amountText": "10 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "50 mL FBS or the specified bovine calf serum",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "FBS or the specified bovine calf serum",
+     "amount": {
+      "value": 50,
+      "unit": "mL"
+     },
+     "amountText": "50 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Starting with a {500 mL} MEM bottle, remove {65 mL} to keep {435 mL}; reserve {10 mL} of the removed MEM to prepare glucose stock.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Add {5 mL} penicillin streptomycin stock, {10 mL} of 1 M glucose stock and {50 mL} FBS or the specified bovine calf serum. Mix gently. Total {500 mL}.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Use the specified commercial antibiotic formulation; the paper gives a volume rather than a final antibiotic activity.",
+     "The paper does not specify serum heat treatment or an additional glutamine supplement.",
+     "This is 10% serum, with approximately 20 mM glucose added above the basal MEM glucose."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Aliquot, label and store at 4 °C per lab expiry. Keep separate from NBM/B27.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-t1": {
+  "title": "T1 papain enzyme solution",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "DS",
+    "amount": {
+     "value": 5,
+     "unit": "mL"
+    },
+    "amountText": "5 mL"
+   },
+   {
+    "name": "papain",
+    "amount": {
+     "value": 50,
+     "unit": "U"
+    },
+    "amountText": "50 U"
+   },
+   {
+    "name": "APV stock",
+    "amount": {
+     "value": 50,
+     "unit": "µL"
+    },
+    "amountText": "50 µL"
+   },
+   {
+    "name": "NaOH 0.1 N",
+    "amount": {
+     "value": 7,
+     "unit": "µL"
+    },
+    "amountText": "7 µL"
+   },
+   {
+    "name": "Confirmed L-cysteine addition, per SOP"
+   }
+  ],
+  "makes": null,
+  "steps": [
+   {
+    "text": "STOP: resolve L-cysteine before completing tube 1. Confirm the amount with a validated lab SOP or the authors before making the enzyme mixture.",
+    "body": [],
+    "warnings": [
+     "The paper does not resolve which neuronal formulation is intended. Neuronal enzyme recipe on p 3: 0.8 mg in 100 µL, 8 mg/mL implied. Separate cysteine stock on p 4: 0.6 mg in 200 µL, 3 mg/mL implied.",
+     "A 100-µL aliquot of the page 4 stock contains only 0.3 mg, not 0.8 mg."
+    ],
+    "notes": [
+     "Record the confirmed cysteine stock, addition and total cysteine, with the reference or approver. Hold T1 if unconfirmed."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": true,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Calculate papain volume from the actual lot activity: volume in mL = {50 U} / activity in U per mL. If the certificate gives U/mg and mg/mL, multiply them first.",
+    "body": [],
+    "warnings": [
+     "Papain LS003126 is a suspension; obtain the lot activity rather than assigning a fixed µL amount."
+    ],
+    "notes": [
+     "Multiply mL by 1000 for µL.",
+     "Store the supplied suspension at 2-8 °C and do not freeze it."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "5 mL DS",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "DS",
+     "amount": {
+      "value": 5,
+      "unit": "mL"
+     },
+     "amountText": "5 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "50 U papain",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "papain",
+     "amount": {
+      "value": 50,
+      "unit": "U"
+     },
+     "amountText": "50 U"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "50 µL APV stock",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "APV stock",
+     "amount": {
+      "value": 50,
+      "unit": "µL"
+     },
+     "amountText": "50 µL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "7 µL NaOH 0.1 N",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "NaOH 0.1 N",
+     "amount": {
+      "value": 7,
+      "unit": "µL"
+     },
+     "amountText": "7 µL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Confirmed L-cysteine addition, per SOP",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "Confirmed L-cysteine addition, per SOP"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Combine {5 mL} DS + {50 U} papain + {50 µL} APV stock + {7 µL} of 0.1 N NaOH, plus the confirmed cysteine addition.",
+    "body": [],
+    "warnings": [
+     "The source lists 100 µL cysteine containing 0.8 mg, but this conflicts with its stock recipe. Add fresh L-cysteine per SOP."
+    ],
+    "notes": [
+     "The paper enzyme recipe gives about 10 U/mL, not exactly 10 U/mL after additions.",
+     "Prepare on the culture day. Use fresh working solutions."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Leave tube 1 at room temperature until clear. Hold if still cloudy. Keep T1 separate from ice.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Filter through a 0.2 µm filter on a 5-mL syringe into a sterile dish before use.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Filter just before use."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-high": {
+  "title": "High inhibitor wash, tubes T2-T3",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "DS",
+    "amount": {
+     "value": 3,
+     "unit": "mL"
+    },
+    "amountText": "3 mL"
+   },
+   {
+    "name": "BSA/inhibitor stock",
+    "amount": {
+     "value": 300,
+     "unit": "µL"
+    },
+    "amountText": "300 µL"
+   },
+   {
+    "name": "APV stock",
+    "amount": {
+     "value": 30,
+     "unit": "µL"
+    },
+    "amountText": "30 µL"
+   }
+  ],
+  "makes": {
+   "text": "3.33 mL",
+   "amount": {
+    "value": 3.33,
+    "unit": "mL"
+   }
+  },
+  "steps": [
+   {
+    "text": "3 mL DS",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "DS",
+     "amount": {
+      "value": 3,
+      "unit": "mL"
+     },
+     "amountText": "3 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "300 µL BSA/inhibitor stock",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "BSA/inhibitor stock",
+     "amount": {
+      "value": 300,
+      "unit": "µL"
+     },
+     "amountText": "300 µL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "30 µL APV stock",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "APV stock",
+     "amount": {
+      "value": 30,
+      "unit": "µL"
+     },
+     "amountText": "30 µL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Mix gently: {3 mL} DS + {300 µL} BSA/inhibitor stock + {30 µL} APV stock. Avoid bubbles.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Prepare on the culture day. Use fresh working solutions."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Dispense {1.5 mL} into each of two tubes. Keep on ice. Total mix is {3.33 mL}; {0.33 mL} remains.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "T2 HIGH 1 gets {1.5 mL}. T3 HIGH 2 gets {1.5 mL}."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-low": {
+  "title": "Low inhibitor wash, tubes T4-T6",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "DS",
+    "amount": {
+     "value": 8,
+     "unit": "mL"
+    },
+    "amountText": "8 mL"
+   },
+   {
+    "name": "BSA/inhibitor stock",
+    "amount": {
+     "value": 80,
+     "unit": "µL"
+    },
+    "amountText": "80 µL"
+   },
+   {
+    "name": "APV stock",
+    "amount": {
+     "value": 80,
+     "unit": "µL"
+    },
+    "amountText": "80 µL"
+   }
+  ],
+  "makes": {
+   "text": "8.16 mL",
+   "amount": {
+    "value": 8.16,
+    "unit": "mL"
+   }
+  },
+  "steps": [
+   {
+    "text": "8 mL DS",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "DS",
+     "amount": {
+      "value": 8,
+      "unit": "mL"
+     },
+     "amountText": "8 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "80 µL BSA/inhibitor stock",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "BSA/inhibitor stock",
+     "amount": {
+      "value": 80,
+      "unit": "µL"
+     },
+     "amountText": "80 µL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "80 µL APV stock",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "APV stock",
+     "amount": {
+      "value": 80,
+      "unit": "µL"
+     },
+     "amountText": "80 µL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Mix gently: {8 mL} DS + {80 µL} BSA/inhibitor stock + {80 µL} APV stock. Avoid bubbles.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Prepare on the culture day. Use fresh working solutions."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Dispense {2.6 mL} into each of three tubes. Keep on ice. Total mix is {8.16 mL}; {0.36 mL} remains.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "T4 LOW 1 gets {2.6 mL}. T5 LOW 2 gets {2.6 mL}. T6 LOW 3 gets {2.6 mL}."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-pdl-bottles": {
+  "title": "PDL for four culture bottles",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "PDL stock, 1 mg/mL",
+    "amount": {
+     "value": 3,
+     "unit": "mL"
+    },
+    "amountText": "3 mL"
+   },
+   {
+    "name": "sterile water",
+    "amount": {
+     "value": 27,
+     "unit": "mL"
+    },
+    "amountText": "27 mL"
+   }
+  ],
+  "makes": {
+   "text": "30 mL",
+   "amount": {
+    "value": 30,
+    "unit": "mL"
+   }
+  },
+  "steps": [
+   {
+    "text": "3 mL PDL stock, 1 mg/mL",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "PDL stock, 1 mg/mL",
+     "amount": {
+      "value": 3,
+      "unit": "mL"
+     },
+     "amountText": "3 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "27 mL sterile water",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "sterile water",
+     "amount": {
+      "value": 27,
+      "unit": "mL"
+     },
+     "amountText": "27 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Prepare {30 mL} working PDL from {3 mL} of 1 mg/mL PDL stock plus {27 mL} sterile water.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "That is {3} of the 1-mL stock aliquots."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Coat the first bottle for 1 min, then transfer the same PDL successively through the other three bottles, 1 min each.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": {
+     "seconds": 60,
+     "rounds": 4
+    },
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Rinse all four bottles twice with sterile water.",
+    "body": [],
+    "warnings": [
+     "The paper specifies 150-mL washes but does not clearly state whether that amount is per bottle; confirm the wash volume in the lab SOP."
+    ],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-bottle-enzyme": {
+  "title": "Non-neuronal enzyme solution for bottles",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "L-cysteine",
+    "amount": {
+     "value": 0.8,
+     "unit": "mg"
+    },
+    "amountText": "0.8 mg"
+   },
+   {
+    "name": "DS, to dissolve the cysteine",
+    "amount": {
+     "value": 150,
+     "unit": "µL"
+    },
+    "amountText": "150 µL",
+    "note": "confirm vs SOP"
+   },
+   {
+    "name": "DS",
+    "amount": {
+     "value": 5,
+     "unit": "mL"
+    },
+    "amountText": "5 mL"
+   },
+   {
+    "name": "papain",
+    "amount": {
+     "value": 50,
+     "unit": "U"
+    },
+    "amountText": "50 U"
+   },
+   {
+    "name": "NaOH 0.1 N",
+    "amount": {
+     "value": 7,
+     "unit": "µL"
+    },
+    "amountText": "7 µL",
+    "note": "confirm vs SOP"
+   }
+  ],
+  "makes": null,
+  "steps": [
+   {
+    "text": "STOP: bottles only. Check JoVE p4 unit errors: {150 µL} DS and {7 µL} NaOH are inferred. Confirm both against SOP before use.",
+    "body": [],
+    "warnings": [
+     "Unit correction inferred: page 4 prints 150 mL and 7 mL. Those amounts cannot fit the stated tubes. µL is inferred from tube capacity and the neuronal recipe."
+    ],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": true,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "0.8 mg L-cysteine",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "L-cysteine",
+     "amount": {
+      "value": 0.8,
+      "unit": "mg"
+     },
+     "amountText": "0.8 mg"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "150 µL DS, to dissolve the cysteine",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "DS, to dissolve the cysteine",
+     "amount": {
+      "value": 150,
+      "unit": "µL"
+     },
+     "amountText": "150 µL",
+     "note": "confirm vs SOP"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "5 mL DS",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "DS",
+     "amount": {
+      "value": 5,
+      "unit": "mL"
+     },
+     "amountText": "5 mL"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "50 U papain",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "papain",
+     "amount": {
+      "value": 50,
+      "unit": "U"
+     },
+     "amountText": "50 U"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "7 µL NaOH 0.1 N",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "NaOH 0.1 N",
+     "amount": {
+      "value": 7,
+      "unit": "µL"
+     },
+     "amountText": "7 µL",
+     "note": "confirm vs SOP"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "After confirming the unit correction, dissolve {0.8 mg} L-cysteine in {150 µL} DS. Mix well. This branch supplies {0.8 mg} cysteine in total.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "It does not resolve the neuronal stock conflict."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Combine with {5 mL} DS, {50 U} papain by lot and {7 µL} of 0.1 N NaOH. Keep separate from T1.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Sterile filter the enzyme solution through 0.2 µm.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ },
+ "recipe562-fdu": {
+  "title": "FDU stock 5 mM, optional",
+  "materials": [],
+  "ingredients": [
+   {
+    "name": "FDU",
+    "amount": {
+     "value": 12.31,
+     "unit": "mg"
+    },
+    "amountText": "12.31 mg"
+   },
+   {
+    "name": "Sterile water"
+   }
+  ],
+  "makes": {
+   "text": "10 mL",
+   "amount": {
+    "value": 10,
+    "unit": "mL"
+   }
+  },
+  "steps": [
+   {
+    "text": "12.31 mg FDU",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "FDU",
+     "amount": {
+      "value": 12.31,
+      "unit": "mg"
+     },
+     "amountText": "12.31 mg"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Sterile water",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": "Ingredients",
+    "ingredient": {
+     "name": "Sterile water"
+    },
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "For a 5 mM stock, dissolve {12.31 mg} FDU in sterile water and bring to {10 mL} final volume using molecular weight 246.2 g/mol.",
+    "body": [],
+    "warnings": [
+     "This stock is a calculated preparation, not a recipe from the paper. JoVE specifies only 5 µM final FDU at culture day 3-5 if needed."
+    ],
+    "notes": [
+     "Only if glial suppression is in your approved plan."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Sterile filter through 0.2 µm and protect from light.",
+    "body": [],
+    "warnings": [],
+    "notes": [],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   },
+   {
+    "text": "Prepare this calculated FDU stock fresh or follow validated lab storage.",
+    "body": [],
+    "warnings": [],
+    "notes": [
+     "Manufacturer stability information for a different stock concentration is not an established expiry for this 5 mM preparation.",
+     "For 5 µM final, use a 1:1000 final dilution: for example, 1 µL stock + 999 µL medium. Calculate the dose for the entire culture volume, including existing medium, before adding."
+    ],
+    "timer": null,
+    "count": null,
+    "hold": false,
+    "section": null,
+    "ingredient": null,
+    "blankStart": 0,
+    "blankCount": 0
+   }
+  ]
+ }
+}

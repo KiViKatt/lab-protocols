@@ -96,7 +96,7 @@ Materials:
 Materials:
 - Tail or ear biopsies in labeled tubes
 - Alkaline lysis buffer (25 mM NaOH, 0.2 mM EDTA)
-- Neutralization buffer (40 mM Tris-HCl)
+- Neutralization buffer (40 mM Tris-HCl, pH 5; do not adjust)
 - PCR master mix, primers, nuclease-free water
 - Positive, negative and no-template controls
 - Agarose, TAE or TBE, DNA stain, ladder

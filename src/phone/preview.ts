@@ -36,19 +36,23 @@ export class Preview {
   private listKey = '';
   private cursor = 0;
 
-  constructor(private readonly onGesture: (gesture: Gesture) => void) {
-    this.screen = h('div', { class: 'glass-screen', role: 'img', 'aria-label': 'Glasses display mirror' });
+  constructor(private readonly onGesture: (gesture: Gesture) => void, controlsOpen = true) {
+    this.screen = h('div', { class: 'glass-screen', role: 'group', 'aria-label': 'What the glasses show' });
     this.screen.style.fontSize = `${calibratedFontSize()}px`;
     const frame = h('div', { class: 'glass-frame' }, this.screen);
     const button = (label: string, title: string, gesture: Gesture['type'], extra = '') =>
-      h('button', { class: `pad-btn ${extra}`, type: 'button', title, 'data-gesture': gesture, onClick: () => this.press(gesture) }, label);
+      h('button', { class: `pad-btn ${extra}`, type: 'button', title, 'aria-label': title, 'data-gesture': gesture, onClick: () => this.press(gesture) }, label);
     const controls = h('div', { class: 'pad' },
       button('▲', 'Swipe up', 'up'),
       button('Tap', 'Tap', 'tap', 'pad-main'),
       button('▼', 'Swipe down', 'down'),
       button('Double-tap', 'Double-tap', 'double'),
     );
-    this.element = h('div', { class: 'glass' }, frame, controls);
+    const drawer = h('details', { class: 'pad-drawer', open: controlsOpen },
+      h('summary', {}, 'Control from the phone'),
+      controls,
+    );
+    this.element = h('div', { class: 'glass' }, frame, drawer);
 
     const fit = () => {
       const scale = frame.clientWidth / SCREEN_W;
