@@ -4,6 +4,7 @@ import {
 } from '@evenrealities/even_hub_sdk';
 import type { Box, Page } from './layout';
 import { PAD } from './pages';
+import { bridgeCall } from './queue';
 
 const sameGeometry = (a: Box, b: Box) =>
   a.type === b.type && a.name === b.name && a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h;
@@ -92,7 +93,7 @@ export class GlassesDisplay {
   /** Asks the glasses to show their "exit this app?" prompt. */
   async exitPrompt(): Promise<void> {
     try {
-      await this.bridge.shutDownPageContainer(1);
+      await bridgeCall(() => this.bridge.shutDownPageContainer(1));
     } catch (error) {
       this.onError(`exit prompt failed: ${String(error)}`);
     }
@@ -125,14 +126,15 @@ export class GlassesDisplay {
         const old = previous.boxes[i];
         if (box.type !== 'text' || old.type !== 'text') continue;
         if (box.content === old.content && box.color === old.color) continue;
-        ok = await this.bridge.textContainerUpgrade({
+        // Offset 0 and length 0 replace the whole text in place, without the flicker of a rebuild.
+        ok = await bridgeCall(() => this.bridge.textContainerUpgrade({
           containerID: i + 1,
           containerName: box.name,
           contentOffset: 0,
-          contentLength: box.content.length,
+          contentLength: 0,
           content: box.content,
           textColor: box.color,
-        } as never);
+        } as never));
       }
       if (ok) {
         this.shown = page;
@@ -144,15 +146,12 @@ export class GlassesDisplay {
 
   private async full(page: Page): Promise<void> {
     const container = toContainer(page) as never;
-    let ok = false;
-    if (this.started) {
-      ok = await this.bridge.rebuildPageContainer(container);
-      if (!ok) ok = (await this.bridge.createStartUpPageContainer(container)) === StartUpPageCreateResult.success;
-    } else {
-      ok = (await this.bridge.createStartUpPageContainer(container)) === StartUpPageCreateResult.success;
-      // The startup page can only be created once per launch; after a reload it already exists.
-      if (!ok) ok = await this.bridge.rebuildPageContainer(container);
-    }
+    const create = async () =>
+      (await bridgeCall(() => this.bridge.createStartUpPageContainer(container))) === StartUpPageCreateResult.success;
+    const rebuild = () => bridgeCall(() => this.bridge.rebuildPageContainer(container));
+    // The startup page can be created only once per launch; after that every change is a rebuild.
+    // Whichever is expected first, fall back to the other (e.g. the page was reloaded mid-session).
+    const ok = this.started ? (await rebuild()) || (await create()) : (await create()) || (await rebuild());
     if (ok) {
       this.started = true;
       this.shown = page;

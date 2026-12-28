@@ -1,8 +1,7 @@
 import { DeviceConnectType, waitForEvenAppBridge, type EvenAppBridge } from '@evenrealities/even_hub_sdk';
-import { initialState, needsRefresh, normalize, reduceGesture, tick } from './core/app';
-import { protocolFromSource } from './core/parse';
+import { initialState, needsRefresh, normalize, reduceGesture, stepLabel, tick, withBuiltins } from './core/app';
 import type { AppState, Gesture } from './core/types';
-import { STARTER_PROTOCOLS } from './data/starter';
+import { builtinProtocols } from './data/builtins';
 import { GlassesDisplay } from './glasses/display';
 import { interpret, makeDebouncer } from './glasses/input';
 import { buildPage, type Page } from './glasses/layout';
@@ -37,7 +36,8 @@ async function connectBridge(): Promise<EvenAppBridge | undefined> {
 const HINTS: Record<AppState['screen']['kind'], string> = {
   library: 'Swipe to choose, tap to open. Double-tap to leave the app.',
   menu: 'Swipe to choose, tap to select. Double-tap for the library.',
-  step: 'Tap: start the timer, or check off and continue. Swipe: next / previous step. Double-tap: menu.',
+  step: 'Tap: start the timer, count, or check off and continue. Swipe: next / previous step. Double-tap: menu.',
+  sections: 'Tap a section to see its steps. Double-tap to go back.',
   steps: 'Tap a step to jump to it. Double-tap to go back.',
   materials: 'Swipe to page. Tap to go back.',
   confirmRestart: 'Tap to choose. Double-tap to go back.',
@@ -49,8 +49,10 @@ async function main(): Promise<void> {
   const storage = createStorage(bridge);
   const loaded = await storage.load();
   const now = Date.now();
+  const builtins = builtinProtocols(now);
+  // A saved library keeps its own contents and is only given built-ins it has never seen.
   const store = createStore<AppState>(
-    normalize(loaded ?? initialState(STARTER_PROTOCOLS.map((source) => protocolFromSource(source, now)))),
+    loaded ? withBuiltins(normalize(loaded), builtins) : normalize(initialState(builtins)),
   );
 
   const display = bridge ? new GlassesDisplay(bridge, (message) => console.warn(`[glasses] ${message}`)) : undefined;
@@ -106,7 +108,8 @@ async function main(): Promise<void> {
       store.set(result.state);
       const first = result.finished[0];
       alertUser();
-      ui.toast(`Timer done: ${first.protocol.title}, step ${first.stepIndex + 1}`);
+      const what = first.timer.over ? 'Past time limit' : 'Timer done';
+      ui.toast(`${what}: ${first.protocol.title}, ${stepLabel(first.step, first.stepIndex)}`);
     } else if (needsRefresh(store.get())) {
       refresh();
     }
@@ -128,7 +131,10 @@ async function main(): Promise<void> {
           ui.setStatus({ ...status, mode: 'connected' });
         }
         refresh();
+      } else if (input.kind === 'background') {
+        storage.flush();
       } else {
+        storage.flush();
         glassesOpen = false;
         display.markClosed();
         ui.setStatus({ ...status, mode: 'closed' });

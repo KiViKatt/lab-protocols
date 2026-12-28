@@ -35,8 +35,29 @@ export function parseDuration(input: string): number | undefined {
   return seconds > 0 ? seconds : undefined;
 }
 
+const RANGE_SEP = '(?:-|–|—|to)';
+
+/** "2-3m", "2–3 min", "2m-3m" -> lower and upper bound in seconds. */
+function parseRange(text: string): { seconds: number; maxSeconds: number } | undefined {
+  const shared = new RegExp(`^(\\d+(?:\\.\\d+)?)\\s*${RANGE_SEP}\\s*(\\d+(?:\\.\\d+)?)\\s*([a-z]+)$`).exec(text);
+  let low: number | undefined;
+  let high: number | undefined;
+  if (shared) {
+    low = parseDuration(`${shared[1]}${shared[3]}`);
+    high = parseDuration(`${shared[2]}${shared[3]}`);
+  } else {
+    const split = new RegExp(`^(.+?[a-z])\\s*${RANGE_SEP}\\s*(\\d.+)$`).exec(text);
+    if (split) {
+      low = parseDuration(split[1]);
+      high = parseDuration(split[2]);
+    }
+  }
+  if (low === undefined || high === undefined || high <= low) return undefined;
+  return { seconds: low, maxSeconds: high };
+}
+
 /**
- * Parses the inside of a timer tag: "10m", "5m x3", "3x5m", "3 × 5 min".
+ * Parses the inside of a timer tag: "10m", "5m x3", "3x5m", "3 × 5 min", "2-3m" (range).
  * Returns null for an explicit "no timer" tag, undefined if it is not a timer tag at all.
  */
 export function parseTimerTag(inner: string): StepTimer | null | undefined {
@@ -47,35 +68,53 @@ export function parseTimerTag(inner: string): StepTimer | null | undefined {
   let rest = text;
   const before = /^(\d+)\s*[x×]\s*(.+)$/.exec(text);
   const after = /^(.+?)\s*[x×]\s*(\d+)$/.exec(text);
-  if (before && parseDuration(before[2]) !== undefined) {
+  if (before && (parseDuration(before[2]) !== undefined || parseRange(before[2]))) {
     rounds = Number(before[1]);
     rest = before[2];
   } else if (after) {
     rounds = Number(after[2]);
     rest = after[1];
   }
+  if (rounds < 1) return undefined;
+  rounds = Math.min(rounds, 99);
+  const range = parseRange(rest);
+  if (range) return { ...range, rounds };
   const seconds = parseDuration(rest);
-  if (seconds === undefined || rounds < 1) return undefined;
-  return { seconds, rounds: Math.min(rounds, 99) };
+  if (seconds === undefined) return undefined;
+  return { seconds, rounds };
+}
+
+/** Parses a tally tag: "x5", "5x", "×5" -> 5. */
+export function parseCountTag(inner: string): number | undefined {
+  const text = inner.trim().toLowerCase();
+  const match = /^[x×]\s*(\d+)$/.exec(text) ?? /^(\d+)\s*[x×]$/.exec(text);
+  if (!match) return undefined;
+  const count = Number(match[1]);
+  return count >= 2 && count <= 99 ? count : undefined;
 }
 
 /**
  * Finds the first duration written in ordinary step text, e.g. "for 10 min",
- * "3 × 5 min", "10–15 min" (lower bound). Used when a step has no explicit [tag].
+ * "3 × 5 min", "2–3 min" (a range). Used when a step has no explicit [tag].
  */
 export function detectTimer(text: string): StepTimer | undefined {
   const num = '(\\d+(?:\\.\\d+)?)';
+  // Units are matched in lowercase only, so "1 M NaCl", "5 S" or a heading in capitals is never a timer.
   const re = new RegExp(
-    `(?:(\\d+)\\s*[x×]\\s*)?${num}(?:\\s*(?:-|–|—|to)\\s*\\d+(?:\\.\\d+)?)?\\s*(${TEXT_UNITS})(?![A-Za-z])`,
+    `(?:(\\d+)\\s*[x×]\\s*)?${num}(?:\\s*${RANGE_SEP}\\s*${num})?\\s*(${TEXT_UNITS})(?![A-Za-z])`,
   );
   const match = re.exec(text);
   if (!match) return undefined;
-  // "h" and "s" must be lowercase so "5 S" / "2 H" style abbreviations are not misread.
-  const unit = match[3];
-  const seconds = Math.round(Number(match[2]) * UNIT_SECONDS[unit.toLowerCase()]);
+  const unit = UNIT_SECONDS[match[4]];
+  const seconds = Math.round(Number(match[2]) * unit);
   if (!(seconds > 0)) return undefined;
   const rounds = match[1] ? Math.min(Math.max(Number(match[1]), 1), 99) : 1;
-  return { seconds, rounds };
+  const timer: StepTimer = { seconds, rounds };
+  if (match[3] !== undefined) {
+    const maxSeconds = Math.round(Number(match[3]) * unit);
+    if (maxSeconds > seconds) timer.maxSeconds = maxSeconds;
+  }
+  return timer;
 }
 
 /** Countdown format: 9:05, 12:00, 1:30:00. */
@@ -102,16 +141,25 @@ export function formatDuration(totalSeconds: number): string {
 }
 
 export function formatTimer(timer: StepTimer): string {
-  const base = formatDuration(timer.seconds);
+  let base = formatDuration(timer.seconds);
+  if (timer.maxSeconds !== undefined) {
+    const wholeMinutes = timer.seconds % 60 === 0 && timer.maxSeconds % 60 === 0 && timer.maxSeconds < 3600;
+    base = wholeMinutes
+      ? `${timer.seconds / 60}–${timer.maxSeconds / 60} min`
+      : `${base}–${formatDuration(timer.maxSeconds)}`;
+  }
   return timer.rounds > 1 ? `${timer.rounds} × ${base}` : base;
 }
 
-/** Compact tag form used when writing a timer back into protocol text: "10m", "1h30m", "5m x3". */
+function compact(seconds: number): string {
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const sec = seconds % 60;
+  return `${h ? `${h}h` : ''}${m ? `${m}m` : ''}${sec || (!h && !m) ? `${sec}s` : ''}`;
+}
+
+/** Compact tag form used when writing a timer back into protocol text: "10m", "1h30m", "5m x3", "2m-3m". */
 export function timerTag(timer: StepTimer): string {
-  const s = timer.seconds;
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const sec = s % 60;
-  const body = `${h ? `${h}h` : ''}${m ? `${m}m` : ''}${sec || (!h && !m) ? `${sec}s` : ''}`;
+  const body = timer.maxSeconds !== undefined ? `${compact(timer.seconds)}-${compact(timer.maxSeconds)}` : compact(timer.seconds);
   return timer.rounds > 1 ? `[${body} x${timer.rounds}]` : `[${body}]`;
 }

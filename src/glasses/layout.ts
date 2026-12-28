@@ -1,5 +1,6 @@
 import {
-  activeRun, doneCount, getProtocol, liveTimers, remainingSeconds, screenItems, STEP_MENU, type TimerRef,
+  activeRun, doneCount, getProtocol, liveTimers, openBlanks, overtimeSeconds, remainingSeconds, screenItems,
+  sectionsOf, STEP_MENU, type TimerRef,
 } from '../core/app';
 import { formatClock, formatDuration, formatTimer } from '../core/duration';
 import type { AppState, Protocol, Run } from '../core/types';
@@ -80,7 +81,8 @@ function banner(state: AppState, now: number, skip?: { protocolId: string; stepI
   };
   const more = others.length > 1 ? ` · +${others.length - 1} more` : '';
   if (first.timer.status !== 'running') {
-    return { content: line(`■ ${where(first)}: timer done${more}`), alert: true };
+    const what = first.timer.over ? 'past time limit' : 'timer done';
+    return { content: line(`${first.timer.over ? '▲' : '■'} ${where(first)}: ${what}${more}`), alert: true };
   }
   return { content: line(`▶ ${where(first)} · ${formatClock(remainingSeconds(first.timer, now))}${more}`), alert: false };
 }
@@ -120,13 +122,62 @@ function messagePage(title: string, body: string, state: AppState, now: number):
   };
 }
 
+function stepStatus(state: AppState, protocol: Protocol, run: Run, now: number): { content: string; color: number } {
+  const screen = state.screen;
+  const index = run.stepIndex;
+  const step = protocol.steps[index];
+  const timer = run.timers[index];
+  const checked = run.done[index] !== undefined;
+  const armed = screen.kind === 'step' && screen.armed;
+  const blocked = screen.kind === 'step' && screen.blocked;
+  const open = openBlanks(state, protocol, step);
+  const openNote = open ? ` · ${open} blank${open === 1 ? '' : 's'} open` : '';
+
+  if (blocked) return { content: '▲ Confirm this STOP before moving on', color: pulse(now) };
+  if (armed) return { content: '▲ STOP · tap again to confirm', color: pulse(now) };
+
+  if (step.timer && !timer) return { content: `● Timer ${formatTimer(step.timer)} · tap to start`, color: BRIGHT };
+  if (step.timer && timer?.status === 'running') {
+    const round = step.timer.rounds > 1 ? ` · round ${timer.round + 1}/${step.timer.rounds}` : '';
+    const limit = step.timer.maxSeconds !== undefined ? ` · limit ${formatDuration(step.timer.maxSeconds)}` : '';
+    return { content: `▶ ${formatClock(remainingSeconds(timer, now))} left${round}${limit}`, color: BRIGHT };
+  }
+  if (step.timer && timer && !checked) {
+    const over = `+${formatClock(overtimeSeconds(timer, now))}`;
+    const next = timer.status === 'roundDone' ? 'tap for next' : 'tap to continue';
+    const max = step.timer.maxSeconds;
+    if (timer.over && max !== undefined) {
+      return { content: `▲ Past the ${formatDuration(max)} limit · ${over} · ${next}`, color: pulse(now) };
+    }
+    if (max !== undefined && timer.startedAt !== undefined) {
+      const elapsed = formatClock(Math.floor((now - timer.startedAt) / 1000));
+      return { content: `■ Minimum reached · ${elapsed} of ${formatClock(max)} · ${next}`, color: pulse(now) };
+    }
+    if (timer.status === 'roundDone') {
+      return { content: `■ Round ${timer.round + 1}/${step.timer.rounds} done · ${over} · ${next}`, color: pulse(now) };
+    }
+    return { content: `■ Time's up · ${over} · ${next}`, color: pulse(now) };
+  }
+
+  if (step.count && !checked) {
+    const count = run.counts[index] ?? 0;
+    const marks = step.count <= 10 ? `${'■'.repeat(count)}${'□'.repeat(step.count - count)} ` : '● ';
+    if (count >= step.count) return { content: `${marks}${count}/${step.count} · tap to continue`, color: BRIGHT };
+    return { content: `${marks}${count}/${step.count} · tap after each`, color: BRIGHT };
+  }
+
+  if (step.hold && !checked) return { content: `▲ STOP · tap twice to confirm${openNote}`, color: BRIGHT };
+  if (checked) return { content: '■ Done', color: DIM };
+  if (open) return { content: `▲ ${open} value${open === 1 ? '' : 's'} not filled in (phone)`, color: BRIGHT };
+  return { content: '', color: BRIGHT };
+}
+
 function stepPage(state: AppState, protocol: Protocol, run: Run, pageIndex: number, now: number): Page {
   const index = run.stepIndex;
   const total = protocol.steps.length;
   const step = protocol.steps[index];
-  const pages = stepPages(step);
+  const pages = stepPages(step, state.values[protocol.id]);
   const page = Math.min(pageIndex, pages.length - 1);
-  const timer = run.timers[index];
   const checked = run.done[index] !== undefined;
 
   // The counter box is sized for its widest value so stepping never changes the layout.
@@ -136,26 +187,11 @@ function stepPage(state: AppState, protocol: Protocol, run: Run, pageIndex: numb
   const headW = SCREEN_W - countW;
   const title = step.section ? `${protocol.title} · ${step.section}` : protocol.title;
 
-  let status = '';
-  let statusColor = BRIGHT;
-  if (step.timer && !timer) {
-    status = `● Timer ${formatTimer(step.timer)} · tap to start`;
-  } else if (step.timer && timer?.status === 'running') {
-    const round = step.timer.rounds > 1 ? ` · round ${timer.round + 1}/${step.timer.rounds}` : '';
-    status = `▶ ${formatClock(remainingSeconds(timer, now))} left${round}`;
-  } else if (step.timer && timer?.status === 'roundDone') {
-    status = `■ Round ${timer.round + 1}/${step.timer.rounds} done · tap for next`;
-    statusColor = pulse(now);
-  } else if (step.timer && timer?.status === 'done' && !checked) {
-    status = "■ Time's up · tap to continue";
-    statusColor = pulse(now);
-  } else if (checked) {
-    status = '■ Done';
-    statusColor = DIM;
-  }
+  const status = stepStatus(state, protocol, run, now);
+  let statusText = status.content;
   if (pages.length > 1) {
     const more = page < pages.length - 1 ? `▼ ${page + 1}/${pages.length}` : `▲ ${page + 1}/${pages.length}`;
-    status = status ? `${more} · ${status}` : `${more} · swipe for the rest`;
+    statusText = statusText ? `${more} · ${statusText}` : `${more} · swipe for the rest`;
   }
 
   const note = banner(state, now, { protocolId: protocol.id, stepIndex: index });
@@ -167,7 +203,7 @@ function stepPage(state: AppState, protocol: Protocol, run: Run, pageIndex: numb
       text('head', 0, 0, headW, HEAD_H, fitWidth(glassesText(title), headW - PAD * 2), DIM),
       text('count', headW, 0, countW, HEAD_H, rightAlign(counter, countW - PAD * 2), DIM),
       text('body', 0, BODY_Y, SCREEN_W, BODY_H, pages[page], BRIGHT, true),
-      text('status', 0, STATUS_Y, SCREEN_W, LINE_BOX_H, line(status), statusColor),
+      text('status', 0, STATUS_Y, SCREEN_W, LINE_BOX_H, line(statusText), status.color),
       text('banner', 0, BANNER_Y, SCREEN_W, LINE_BOX_H, line(below), note?.alert ? pulse(now) : DIM),
     ],
     menu: STEP_MENU.map(({ id, label }) => ({ id, label })),
@@ -191,8 +227,13 @@ export function buildPage(state: AppState, now: number): Page {
   switch (screen.kind) {
     case 'menu':
       return listPage(state, now, protocol.title);
-    case 'steps':
+    case 'sections':
+      return listPage(state, now, `${run ? 'Jump to' : 'Sections'} · ${protocol.title}`);
+    case 'steps': {
+      const section = screen.section !== undefined ? sectionsOf(protocol)[screen.section] : undefined;
+      if (section?.name) return listPage(state, now, section.name);
       return listPage(state, now, `${run ? 'Jump to step' : 'Steps'} · ${protocol.title}`);
+    }
     case 'confirmRestart':
       return listPage(state, now, 'Restart? Progress will be cleared');
     case 'materials': {

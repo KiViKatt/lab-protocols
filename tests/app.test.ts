@@ -112,7 +112,8 @@ describe('timers', () => {
     expect(done.finished).toHaveLength(1);
     s = done.state;
     expect(activeRun(s, 'p1')!.timers[1]).toMatchObject({ status: 'done', acked: true });
-    expect(textOf(s, 'status', T0 + 600_000)).toBe("■ Time's up · tap to continue");
+    expect(textOf(s, 'status', T0 + 600_000)).toBe("■ Time's up · +0:00 · tap to continue");
+    expect(textOf(s, 'status', T0 + 642_000)).toBe("■ Time's up · +0:42 · tap to continue");
 
     s = play(s, ['tap'], T0 + 601_000);
     expect(activeRun(s, 'p1')).toMatchObject({ stepIndex: 2, done: { 0: T0, 1: T0 + 601_000 } });
@@ -122,7 +123,7 @@ describe('timers', () => {
     let s = play(openStarted(), ['down', 'down', 'tap']); // step 3: 3 × 5 min
     expect(textOf(s, 'status', T0 + 1000)).toBe('▶ 4:59 left · round 1/3');
     s = tick(s, T0 + 300_000).state;
-    expect(textOf(s, 'status', T0 + 300_000)).toBe('■ Round 1/3 done · tap for next');
+    expect(textOf(s, 'status', T0 + 300_000)).toBe('■ Round 1/3 done · +0:00 · tap for next');
     s = play(s, ['tap'], T0 + 310_000);
     expect(activeRun(s, 'p1')!.timers[2]).toMatchObject({ status: 'running', round: 1, endsAt: T0 + 610_000 });
     s = tick(s, T0 + 610_000).state;
@@ -158,7 +159,7 @@ describe('timers', () => {
     expect(labels).toContain('Timer +1 min');
     s = play(s, [{ type: 'select', index: labels.indexOf('Timer +1 min') }], T0 + 1000);
     expect(activeRun(s, 'p1')!.timers[1].endsAt).toBe(T0 + 660_000);
-    s = play(s, [{ type: 'select', index: screenItems(s).findIndex((i) => i.act.t === 'timerReset') }]);
+    s = play(s, [{ type: 'select', index: screenItems(s).findIndex((i) => i.act.t === 'reset') }]);
     expect(activeRun(s, 'p1')!.timers[1]).toBeUndefined();
   });
 

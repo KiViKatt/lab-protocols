@@ -4,6 +4,7 @@ import type { Gesture } from '../core/types';
 export type GlassesInput =
   | { kind: 'gesture'; gesture: Gesture }
   | { kind: 'foreground' }
+  | { kind: 'background' }
   | { kind: 'closed' };
 
 /**
@@ -44,6 +45,8 @@ export function interpret(event: EvenHubEvent, pageHasList: boolean): GlassesInp
       return pageHasList ? undefined : { kind: 'gesture', gesture: { type: 'down' } };
     case OsEventTypeList.FOREGROUND_ENTER_EVENT:
       return { kind: 'foreground' };
+    case OsEventTypeList.FOREGROUND_EXIT_EVENT:
+      return { kind: 'background' };
     case OsEventTypeList.ABNORMAL_EXIT_EVENT:
     case OsEventTypeList.SYSTEM_EXIT_EVENT:
       return { kind: 'closed' };

@@ -58,10 +58,13 @@ Materials:
 
   it('parses the built-in template and starter protocols sensibly', () => {
     const template = parseProtocol(NEW_PROTOCOL_TEMPLATE);
-    expect(template.steps).toHaveLength(5);
-    expect(template.steps[3].timer).toEqual({ seconds: 5400, rounds: 1 });
-    expect(template.steps[4].timer).toBeUndefined();
-    for (const source of STARTER_PROTOCOLS) {
+    expect(template.steps).toHaveLength(8);
+    expect(template.steps[3].timer).toEqual({ seconds: 120, rounds: 1, maxSeconds: 180 });
+    expect(template.steps[4]).toMatchObject({ text: 'Rinse the wells five times', count: 5 });
+    expect(template.steps[5]).toMatchObject({ hold: true, blankCount: 1 });
+    expect(template.steps[6].timer).toEqual({ seconds: 5400, rounds: 1 });
+    expect(template.steps[7].timer).toBeUndefined();
+    for (const { source } of STARTER_PROTOCOLS) {
       const p = parseProtocol(source);
       expect(p.steps.length).toBeGreaterThanOrEqual(10);
       expect(p.materials.length).toBeGreaterThan(3);

@@ -1,8 +1,9 @@
 import {
-  activeRun, deleteProtocol, discardRun, doneCount, getProtocol, openProtocol, runLog, saveProtocol,
+  activeRun, addNote, deleteProtocol, discardRun, doneCount, filledCount, getProtocol, openProtocol, runLog, saveProtocol,
+  setValue, stepLabel,
 } from '../core/app';
 import { formatDuration, formatTimer } from '../core/duration';
-import { NEW_PROTOCOL_TEMPLATE, parseProtocol, protocolFromSource } from '../core/parse';
+import { BLANK, blankTotal, NEW_PROTOCOL_TEMPLATE, parseProtocol, protocolFromSource, stepLines } from '../core/parse';
 import type { AppState, Protocol } from '../core/types';
 import type { Store } from '../store';
 import { h } from './dom';
@@ -11,6 +12,7 @@ type View =
   | { kind: 'home' }
   | { kind: 'edit'; id: string | null; text: string }
   | { kind: 'log'; id: string }
+  | { kind: 'values'; id: string }
   | { kind: 'export' };
 
 export interface GlassesStatus {
@@ -125,7 +127,7 @@ export class PhoneUi {
     switch (this.view.kind) {
       case 'home': {
         // Timers tick the store only when something changes, but skip rebuilding identical DOM anyway.
-        const key = JSON.stringify([state.protocols.map((p) => [p.id, p.updatedAt]), state.runs]);
+        const key = JSON.stringify([state.protocols.map((p) => [p.id, p.updatedAt]), state.runs, state.values]);
         if (key === this.lastHomeKey) return;
         this.lastHomeKey = key;
         this.root.replaceChildren(this.home(state));
@@ -136,6 +138,9 @@ export class PhoneUi {
         return;
       case 'log':
         this.root.replaceChildren(this.log(state, this.view.id));
+        return;
+      case 'values':
+        this.root.replaceChildren(this.valuesForm(state, this.view.id));
         return;
       case 'export':
         this.root.replaceChildren(this.exporter(state));
@@ -166,6 +171,8 @@ export class PhoneUi {
     const active = activeRun(state, protocol.id);
     const timers = protocol.steps.filter((s) => s.timer).length;
     const timed = totalTimed(protocol);
+    const blanks = blankTotal(protocol);
+    const filled = filledCount(state, protocol);
     const meta = [
       plural(protocol.steps.length, 'step'),
       timers ? `${plural(timers, 'timer')} (${formatDuration(timed)})` : '',
@@ -191,6 +198,10 @@ export class PhoneUi {
           },
         }, active ? 'Resume on glasses' : 'Open on glasses'),
         h('button', { class: 'btn', type: 'button', 'data-action': 'edit', onClick: () => this.go({ kind: 'edit', id: protocol.id, text: protocol.source }) }, 'Edit'),
+        blanks ? h('button', {
+          class: `btn${filled < blanks ? ' attention' : ''}`, type: 'button', 'data-action': 'values',
+          onClick: () => this.go({ kind: 'values', id: protocol.id }),
+        }, `Fill in values ${filled}/${blanks}`) : false,
         run ? h('button', { class: 'btn', type: 'button', 'data-action': 'log', onClick: () => this.go({ kind: 'log', id: protocol.id }) }, 'Run log') : false,
       ),
     );
@@ -254,13 +265,23 @@ export class PhoneUi {
           '   ! Warning                shown under the step',
           '   > Note                   (or just indent)',
           '',
-          'Timers are picked up from the step text:',
-          '"for 10 min", "2 h", "3 × 5 min" (3 rounds).',
-          'Set one explicitly with [10m] [1h30m] [5m x3],',
-          'or switch it off for a step with [-].',
+          'Note cards work too, pasted as they are:',
+          '15.2  DIGEST / 30 MIN       code, two spaces, title',
+          'Move cortex into enzyme.    the card\'s lines',
+          'Incubate at 37 C for 30 min.',
+          '                            blank line ends the card',
           '',
-          'Paste several "# Title" blocks to add several',
-          'protocols at once.',
+          'Timers come from the text: "for 10 min", "2 h",',
+          '"3 × 5 min" (3 rounds), "2-3 min" (a range).',
+          'Tags on a step or card title:',
+          '[10m] [1h30m] [5m x3] [2-3m]   set the timer',
+          '[x5]      tally, one tap per repetition',
+          '[stop]    stop point, confirmed with two taps',
+          '[-]       no timer for this step',
+          'A step starting with STOP is a stop point.',
+          '____ is a value you fill in before the run.',
+          '',
+          'Several "# Title" blocks add several protocols.',
         ].join('\n')),
       ),
       area,
@@ -288,7 +309,12 @@ export class PhoneUi {
         rows.push(h('li', { class: 'step' },
           h('span', { class: 'num' }, String(i + 1)),
           h('div', {},
-            h('p', {}, step.text, step.timer ? h('span', { class: 'chip chip-timer' }, formatTimer(step.timer)) : false),
+            h('p', {}, step.text,
+              step.timer ? h('span', { class: 'chip chip-timer' }, formatTimer(step.timer)) : false,
+              step.count ? h('span', { class: 'chip chip-timer' }, `tally × ${step.count}`) : false,
+              step.hold ? h('span', { class: 'chip chip-stop' }, 'stop point') : false,
+            ),
+            ...step.body.map((line) => h('p', { class: 'body-line' }, line)),
             ...step.warnings.map((w) => h('p', { class: 'warn' }, `▲ ${w}`)),
             ...step.notes.map((n) => h('p', { class: 'note' }, n)),
           ),
@@ -296,7 +322,11 @@ export class PhoneUi {
       });
       return h('div', { class: 'parsed-block' },
         h('h4', {}, protocol.title),
-        h('p', { class: 'meta' }, `${plural(protocol.steps.length, 'step')} · ${plural(protocol.materials.length, 'material')}`),
+        h('p', { class: 'meta' }, [
+          plural(protocol.steps.length, 'step'),
+          plural(protocol.materials.length, 'material'),
+          blankTotal(protocol) ? plural(blankTotal(protocol), 'value') + ' to fill in' : '',
+        ].filter(Boolean).join(' · ')),
         protocol.steps.length ? h('ol', { class: 'steps' }, ...rows) : h('p', { class: 'empty' }, 'No steps found yet.'),
       );
     });
@@ -315,12 +345,26 @@ export class PhoneUi {
       );
     }
     const text = runLog(protocol, run, stamp);
+    const active = run.finishedAt === undefined;
+    const noteInput = h('input', {
+      class: 'field', type: 'text', placeholder: 'Observation, deviation, lot number…', 'aria-label': 'Note for the run log', enterkeyhint: 'done',
+    });
     return h('section', { class: 'stack' },
       h('div', { class: 'row between' },
         h('h2', {}, 'Run log'),
         h('button', { class: 'btn', type: 'button', onClick: () => this.go({ kind: 'home' }) }, 'Back'),
       ),
       h('pre', { class: 'log' }, text),
+      active ? h('form', {
+        class: 'row note-form',
+        onSubmit: (event: Event) => {
+          event.preventDefault();
+          const value = noteInput.value.trim();
+          if (!value) return;
+          this.store.set(addNote(this.store.get(), id, value, Date.now()));
+          this.toast('Note added to the log.');
+        },
+      }, noteInput, h('button', { class: 'btn', type: 'submit' }, 'Add note')) : false,
       h('div', { class: 'row between' },
         h('button', {
           class: 'btn danger', type: 'button',
@@ -335,6 +379,51 @@ export class PhoneUi {
           onClick: async () => this.toast((await copyText(text)) ? 'Log copied.' : 'Could not copy. Select the text instead.'),
         }, 'Copy log'),
       ),
+    );
+  }
+
+  /* ---------- fill-in values ---------- */
+
+  private valuesForm(state: AppState, id: string): HTMLElement {
+    const protocol = getProtocol(state, id);
+    if (!protocol || !blankTotal(protocol)) {
+      return h('section', { class: 'stack' },
+        h('p', { class: 'empty' }, 'This protocol has no values to fill in.'),
+        h('button', { class: 'btn', type: 'button', onClick: () => this.go({ kind: 'home' }) }, 'Back'),
+      );
+    }
+    const values = state.values[id] ?? [];
+    const blocks = protocol.steps.flatMap((step, stepIndex) => {
+      if (!step.blankCount) return [];
+      let index = step.blankStart;
+      const rows = stepLines(step).flatMap((line, lineIndex) => {
+        const parts = line.text.split(BLANK);
+        // Lines without blanks are shown for context (the title is already the block heading).
+        if (parts.length === 1) return lineIndex === 0 ? [] : [h('p', { class: 'meta' }, line.text)];
+        const row = h('p', { class: 'fill-line' });
+        parts.forEach((part, i) => {
+          if (part) row.append(part);
+          if (i === parts.length - 1) return;
+          const blank = index++;
+          const input = h('input', {
+            class: 'field fill', type: 'text', inputmode: 'text', autocapitalize: 'off', autocomplete: 'off',
+            'aria-label': `Value ${blank + 1} for ${stepLabel(step, stepIndex)}`, 'data-blank': blank,
+            onInput: () => this.store.set(setValue(this.store.get(), id, blank, input.value)),
+          });
+          input.value = values[blank] ?? '';
+          row.append(input);
+        });
+        return [row];
+      });
+      return [h('div', { class: 'parsed-block' }, h('h4', {}, stepLabel(step, stepIndex)), ...rows)];
+    });
+    return h('section', { class: 'stack' },
+      h('div', { class: 'row between' },
+        h('h2', {}, 'Fill in values'),
+        h('button', { class: 'btn primary', type: 'button', 'data-action': 'values-done', onClick: () => this.go({ kind: 'home' }) }, 'Done'),
+      ),
+      h('p', { class: 'meta' }, `${protocol.title}. Values show in place of the blanks on the glasses and are written into the run log. Fill them in before you put gloves on.`),
+      ...blocks,
     );
   }
 

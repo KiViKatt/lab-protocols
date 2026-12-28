@@ -3,8 +3,8 @@
  * They are generic templates: volumes, dilutions and timings must be replaced with
  * the values from your own lab's validated SOPs before use at the bench.
  */
-export const STARTER_PROTOCOLS: string[] = [
-  `# Free-floating IF
+export const STARTER_PROTOCOLS: { builtin: string; source: string }[] = [
+  { builtin: 'starter-if', source: `# Free-floating IF
 Materials:
 - Fixed brain sections (30–50 µm) in PBS
 - PBS, PBS-T (0.3% Triton X-100)
@@ -31,8 +31,8 @@ Materials:
 9. Mount sections on slides with a fine brush. Let them dry until just tacky.
 10. Add mounting medium and coverslip. Avoid bubbles.
 11. Cure flat in the dark, then store at 4 °C. Label slides.
-`,
-  `# Acute slice prep
+` },
+  { builtin: 'starter-slice', source: `# Acute slice prep
 Materials:
 - Cutting solution (ice-cold, sucrose- or NMDG-based)
 - Recording aCSF
@@ -61,8 +61,8 @@ Materials:
 10. Transfer each slice to the warm recovery chamber as it comes off.
 11. Recover slices for 30 min at 32–34 °C.
 12. Move the chamber to room temperature. Rest slices for at least 30 min before recording.
-`,
-  `# Transcardial perfusion
+` },
+  { builtin: 'starter-perfusion', source: `# Transcardial perfusion
 Materials:
 - Anesthetic as in your approved animal protocol
 - Ice-cold PBS (or saline), with heparin if used
@@ -91,8 +91,8 @@ Materials:
 9. Post-fix overnight at 4 °C.
 10. Rinse in PBS, then cryoprotect in 30% sucrose at 4 °C until the brain sinks.
 11. Flush the line with water. Dispose of PFA waste as hazardous waste.
-`,
-  `# HotSHOT genotyping
+` },
+  { builtin: 'starter-hotshot', source: `# HotSHOT genotyping
 Materials:
 - Tail or ear biopsies in labeled tubes
 - Alkaline lysis buffer (25 mM NaOH, 0.2 mM EDTA)
@@ -121,5 +121,5 @@ Materials:
 10. Run the gel until the bands are resolved.
     > About 30 min at 120 V for a small gel
 11. Image the gel. Record genotypes against animal IDs.
-`,
+` },
 ];

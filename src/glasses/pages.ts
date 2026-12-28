@@ -1,3 +1,4 @@
+import { fillStep } from '../core/parse';
 import type { Protocol, Step } from '../core/types';
 import { glassesText, LINE_H, paginate, SCREEN_W } from './text';
 
@@ -9,34 +10,37 @@ export const BODY_LINES = 6;
 export const MATERIAL_LINES = 7;
 export const BODY_Y = HEAD_H + 2;
 export const BODY_H = BODY_LINES * LINE_H + PAD * 2;
-export const FOOT_Y = BODY_Y + BODY_H + 2;
-export const FOOT_H = 2 * LINE_H + PAD * 2;
 export const INNER_W = SCREEN_W - PAD * 2;
 
-const cache = new WeakMap<object, string[]>();
+const stepCache = new Map<string, string[]>();
+const materialCache = new WeakMap<object, string[]>();
 
-/** The body of a step, split into screens. */
-export function stepPages(step: Step): string[] {
-  const hit = cache.get(step);
-  if (hit) return hit;
+/** The body of a step, split into screens, with any filled-in values in place. */
+export function stepPages(step: Step, values?: readonly string[]): string[] {
+  const filled = fillStep(step, values);
   const paragraphs = [
-    glassesText(step.text),
-    ...step.warnings.map((w) => glassesText(`▲ ${w}`)),
-    ...step.notes.map((n) => glassesText(`· ${n}`)),
+    glassesText(filled.text),
+    ...filled.body.map((line) => glassesText(line)),
+    ...filled.warnings.map((w) => glassesText(`▲ ${w}`)),
+    ...filled.notes.map((n) => glassesText(`· ${n}`)),
   ];
+  const key = paragraphs.join('\n\u0000');
+  const hit = stepCache.get(key);
+  if (hit) return hit;
   const pages = paginate(paragraphs, INNER_W, BODY_LINES);
-  cache.set(step, pages);
+  if (stepCache.size > 500) stepCache.clear();
+  stepCache.set(key, pages);
   return pages;
 }
 
 /** The materials list, split into screens. */
 export function materialPages(protocol: Protocol): string[] {
-  const hit = cache.get(protocol);
+  const hit = materialCache.get(protocol);
   if (hit) return hit;
   const lines = protocol.materials.length
     ? protocol.materials.map((m) => glassesText(`• ${m}`))
     : ['No materials listed.'];
   const pages = paginate(lines, INNER_W, MATERIAL_LINES);
-  cache.set(protocol, pages);
+  materialCache.set(protocol, pages);
   return pages;
 }
